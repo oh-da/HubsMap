@@ -54,6 +54,7 @@ are standalone pages.
 | `network_comparison_hubs.html` | Standalone map of the hub comparison |
 | `MT_Network_12-11-2026.gpkg` | The agency network (layers `lines`, `stations`, `mot_differences`; EPSG:2039) |
 | `MT_Network_MetaData.xlsx` | Code dictionary of the agency network (Hebrew labels) |
+| `hub_results_vs_mt_network.xlsx` | Every hub of `data/hub_prioritization_results.xlsx` with the agency hub that matches it, by the rules of the hubs page (sheets `Hubs`, `Pairs`, the agency hubs and `About`). The results workbook is a later run than the one the pages were made from, so the pairs were worked out again for its 165 hubs |
 | `mt_network_routes.html` | Standalone map of the agency routes, coloured by mode, with route names; filters by mode and by opening year ("up to 2050" = every line that opens by 2050) |
 | `mt_network_decisions.csv` | The decision for every route: the columns of `mt_network_lines.csv` plus `status` and `comment`. Written by the routes map (see "Decision tracking") |
 | `mt_network_lines.csv` | The same routes as a table, one row per route: mode, line number and names, opening and closing year, plan, length and number of stops (UTF-8 with BOM, opens in Excel) |
