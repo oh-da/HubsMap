@@ -635,12 +635,25 @@ function renderRankTables(){
 
 /* Export the currently visible tables to a single CSV (UTF-8 BOM for Excel). */
 function csvCell(v){ const s=String(v==null?'':v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+/* Modes of the demand split, in filter order; modes outside it (buses…) follow
+   alphabetically, buses last. Only modes some of the given hubs carry. */
+function splitModes(hubs){
+  const seen=new Set(hubs.flatMap(h=>(h.demandByMode||[]).map(p=>p.mode).filter(Boolean)));
+  const key=m=>{ const i=MODES.indexOf(m); return [i<0?(m==='אוטובוס'?2:1):0, i<0?m:String(i).padStart(3,'0')]; };
+  return [...seen].sort((a,b)=>{ const ka=key(a), kb=key(b); return ka[0]-kb[0] || ka[1].localeCompare(kb[1],'he'); });
+}
 function exportRankCSV(){
-  const head=['סיווג','אזור','דירוג','שם המתח״ם','ביקוש כולל','ציון','אמצעי מתע״ן (מס׳)'];
+  const blocks=rankBlocks();
+  // Demand by mode (from hub_demand_by_mode.xlsx): one column per mode after the total;
+  // empty for a hub without the split, 0 for a mode the hub's split does not have.
+  const split=splitModes(blocks.flatMap(b=>b.hubs));
+  const head=['סיווג','אזור','דירוג','שם המתח״ם','ביקוש כולל',...split.map(m=>`ביקוש – ${modeLabel(m)}`),'ציון','אמצעי מתע״ן (מס׳)'];
   const lines=[head];
-  rankBlocks().forEach(b=>{
+  blocks.forEach(b=>{
     [...b.hubs].sort((a,b)=>(a.rank||9999)-(b.rank||9999)).forEach((h,i)=>{
-      lines.push([rankView, b.title, i+1, h.name, Math.round(h.demand||0), h.score==null?'':h.score, fmtModes(h)]);
+      const byMode=h.demandByMode ? Object.fromEntries(h.demandByMode.map(p=>[p.mode,Math.round(p.demand||0)])) : null;
+      const modeCells=split.map(m=>byMode ? (byMode[m]??0) : '');
+      lines.push([rankView, b.title, i+1, h.name, Math.round(h.demand||0), ...modeCells, h.score==null?'':h.score, fmtModes(h)]);
     });
   });
   const csv='﻿'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n');
