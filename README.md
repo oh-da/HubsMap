@@ -14,8 +14,9 @@ per-hub detail drawer.
 - **Filters** (right rail) — by classification, metropolitan area, planned
   transport modes, minimum daily demand, and maximum rank.
 - **Detail drawer** — click a hub for its contextual rank, daily demand, number
-  of modes, 2050 population/employment catchment by ring (0–500 / 500–1,000 /
-  1,000–1,500 m), planned modes and the lines passing through it.
+  of modes, daily demand by mode (when the run's `hub_demand_by_mode.xlsx` is
+  in `data/`, see below), 2050 population/employment catchment by ring (0–500 /
+  500–1,000 / 1,000–1,500 m), planned modes and the lines passing through it.
 - **Layers** — switch base map (light/gray/dark), toggle an inferred line
   network, toggle **shared layers** committed to the repo (see below), and
   upload your own GeoJSON overlays (persisted per-browser in `localStorage`).
@@ -31,6 +32,7 @@ per-hub detail drawer.
 | `app.js` | Map, filtering, ranking and detail-drawer logic |
 | `hubs-data.js` | **Auto-generated** `window.HUBS` array consumed by `app.js` |
 | `data/hub_prioritization_results.xlsx` | Source output of the prioritization pipeline |
+| `data/hub_demand_by_mode.xlsx` | Optional: the same run's demand by mode, for the detail drawer |
 | `scripts/generate_hubs_data.py` | Builds `hubs-data.js` from the xlsx |
 | `layers/` | Shared GeoJSON layers shown to every viewer ([layers/README.md](layers/README.md)) |
 | `compare/` | Network comparison against the agency network (see below) |
@@ -142,6 +144,24 @@ python3 scripts/generate_hubs_data.py \
     --xlsx data/hub_prioritization_results.xlsx \
     --out hubs-data.js
 ```
+
+### Demand by mode
+
+The pipeline also writes `hub_demand_by_mode.xlsx`: each hub's `TotalDemand`
+split by mode. Put it in `data/` next to the results workbook **of the same run**
+and regenerate: the generator reads it automatically (or pass `--by-mode PATH`)
+and the drawer shows a bar of the split with the passengers and share of each
+mode. Without the file nothing changes and the drawer has no such section.
+
+Hubs are matched on `group`. A hub whose `TotalDemand` differs between the two
+files gets no split, and the generator prints a warning listing those groups:
+that means the files come from different runs.
+
+| Hub field | Source (`hub_demand_by_mode.xlsx`) | Notes |
+|-----------|------------------------------------|-------|
+| `demandByMode` | sheet `ByMode_Long`: `ModeHE`, `Demand` | list of `{mode, demand}` |
+| `demandShared` | sheet `ByMode`: `Demand_SharedNodes` | demand at stations served by several modes, split between them by line count; shown as a note |
+| `demandOverride` | sheet `ByMode`: `ManualOverride` | a manual demand correction applies to the hub; shown as a note |
 
 ### Column mapping
 

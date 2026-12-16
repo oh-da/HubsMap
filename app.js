@@ -262,6 +262,41 @@ function applyFilters(){
 
 /* ── detail drawer ── */
 const detailEl=document.getElementById('detail');
+/* Demand by mode (hubs-data.js "demandByMode", from hub_demand_by_mode.xlsx).
+   Each mode keeps one colour on every hub; the eight hues are a validated
+   categorical set in MODE_ORDER order. Buses and any mode not listed are a
+   neutral grey: the background mode, not a series. */
+const SPLIT_COLORS = {'רק"ל':'#257de0','BRT':'#f47230','מטרו':'#00b894','רכבת פרברית':'#f2a600',
+  'רכבת בינעירונית':'#ee7fac','רכבת מהירה':'#008a17','רכבל':'#6a4ce2','Cable Line':'#6a4ce2','פוניקולר':'#ec4647'};
+const SPLIT_OTHER = '#938B7D';
+const splitColor = m => SPLIT_COLORS[m] || SPLIT_OTHER;
+const fmtPct = x => (x*100).toFixed(x>=0.1||x===0?0:1)+'%';
+function demandByModeHTML(h){
+  const parts=(h.demandByMode||[]).filter(p=>p.mode);
+  if(!parts.length) return '';
+  const total=parts.reduce((s,p)=>s+(p.demand||0),0);
+  const rows=[...parts].sort((a,b)=>(b.demand||0)-(a.demand||0));
+  const tip=p=>`${modeLabel(p.mode)}: ${fmt(p.demand)} נוסעים (${total?fmtPct((p.demand||0)/total):'—'})`;
+  const segs=rows.filter(p=>p.demand>0).map(p=>
+    `<i style="flex:${p.demand} 1 0;background:${splitColor(p.mode)}" title="${escA(tip(p))}"></i>`).join('');
+  const notes=[];
+  if(total && h.demandShared>0) notes.push(`${fmtPct(h.demandShared/total)} מהביקוש בתחנות המשרתות כמה אמצעים וחולק ביניהם לפי מספר הקווים.`);
+  if(h.demandOverride) notes.push('הביקוש עודכן ידנית באחת מתחנות המתח״ם; התיקון שויך לאמצעי של אותה תחנה.');
+  return `
+      <div class="dt-sec">
+        <div class="h">ביקוש יומי לפי אמצעי</div>
+        <div class="split-bar" role="img" aria-label="${escA(rows.map(tip).join(' · '))}">${segs}</div>
+        <div class="split-rows">${rows.map(p=>`
+          <div class="split-row" title="${escA(tip(p))}">
+            <i style="background:${splitColor(p.mode)}"></i>
+            <span class="n">${esc(modeLabel(p.mode))}</span>
+            <b>${fmt(p.demand)}</b>
+            <span class="pct">${total?fmtPct((p.demand||0)/total):'—'}</span>
+          </div>`).join('')}
+        </div>
+        ${notes.length?`<div class="split-note">${notes.map(esc).join(' ')}</div>`:''}
+      </div>`;
+}
 function radiusCharts(h){
   const rings=[
     {l:'0–500 מ׳',  pop:h.pop_0_500,    emp:h.emp_0_500},
@@ -316,6 +351,7 @@ function openDetail(h){
         <div class="kpi"><div class="v">${fmt(h.emp)}</div><div class="l">תעסוקה · רדיוס 1.5 ק״מ</div></div>
       </div>
 
+      ${demandByModeHTML(h)}
       <div class="dt-sec">
         <div class="h">אמצעים מתוכננים</div>
         <div class="mode-chips">${modes.map(m=>`<span class="mode-chip">${esc(modeLabel(m))}</span>`).join('')}</div>
