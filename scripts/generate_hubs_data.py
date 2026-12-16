@@ -5,9 +5,15 @@ The dashboard (index.html + app.js) expects a global ``window.HUBS`` array of
 hub objects. This script reads the "Results" sheet produced by the hub
 prioritization pipeline and maps its columns onto the schema app.js consumes.
 
+When the run's ``hub_demand_by_mode.xlsx`` sits next to it (or is passed with
+``--by-mode``), each hub also gets its daily demand split by mode for the
+detail drawer. Hubs are matched on ``group``; a hub whose ``TotalDemand``
+differs between the two files gets no split (the files are from different runs).
+
 Usage:
     python3 scripts/generate_hubs_data.py \
         [--xlsx data/hub_prioritization_results.xlsx] \
+        [--by-mode data/hub_demand_by_mode.xlsx] \
         [--out hubs-data.js]
 """
 import argparse
@@ -77,12 +83,73 @@ def build_hub(row):
     }
 
 
+def attach_by_mode(hub, row, by_mode, stats):
+    """Add demandByMode / demandShared / demandOverride to a hub, matched on ``group``."""
+    group = row.get("group")
+    entry = by_mode.get(int(group)) if group is not None else None
+    if entry is None:
+        stats["missing"] += 1
+        return
+    if abs(entry["total"] - (hub["demand"] or 0.0)) > 1:
+        stats["mismatched"].append(int(group))
+        return
+    hub["demandByMode"] = entry["parts"]
+    hub["demandShared"] = entry["shared"]
+    hub["demandOverride"] = entry["override"]
+    stats["matched"] += 1
+
+
+def load_by_mode(path):
+    """Read hub_demand_by_mode.xlsx -> {group: {total, parts, shared, override}}.
+
+    ``parts`` is a list of {"mode": Hebrew mode name, "demand": passengers} taken from
+    the ``ByMode_Long`` sheet; ``shared`` (demand at nodes served by several modes) and
+    ``override`` (a manual demand correction) come from the ``ByMode`` sheet.
+    """
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    for sheet in ("ByMode", "ByMode_Long"):
+        if sheet not in wb.sheetnames:
+            raise SystemExit(f"{path}: sheet {sheet!r} not found (sheets: {wb.sheetnames})")
+
+    def rows(sheet):
+        it = wb[sheet].iter_rows(values_only=True)
+        headers = next(it)
+        return [dict(zip(headers, r)) for r in it]
+
+    out = {}
+    for r in rows("ByMode"):
+        if r.get("group") is None:
+            continue
+        out[int(r["group"])] = {
+            "total": num(r.get("TotalDemand")) or 0.0,
+            "parts": [],
+            "shared": round(num(r.get("Demand_SharedNodes")) or 0.0),
+            "override": bool(r.get("ManualOverride")),
+        }
+    for r in rows("ByMode_Long"):
+        g = r.get("group")
+        if g is None or int(g) not in out:
+            continue
+        out[int(g)]["parts"].append({
+            "mode": text(r.get("ModeHE")) or text(r.get("Mode")),
+            "demand": round(num(r.get("Demand")) or 0.0),
+        })
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--xlsx", default=str(ROOT / "data" / "hub_prioritization_results.xlsx"))
     ap.add_argument("--out", default=str(ROOT / "hubs-data.js"))
     ap.add_argument("--sheet", default="hub_prioritization_results")
+    ap.add_argument("--by-mode", default=None,
+                    help="hub_demand_by_mode.xlsx of the same run (default: next to --xlsx, if present)")
     args = ap.parse_args()
+
+    by_mode_path = Path(args.by_mode) if args.by_mode else Path(args.xlsx).with_name("hub_demand_by_mode.xlsx")
+    if args.by_mode and not by_mode_path.exists():
+        raise SystemExit(f"--by-mode file not found: {by_mode_path}")
+    by_mode = load_by_mode(by_mode_path) if by_mode_path.exists() else None
 
     wb = openpyxl.load_workbook(args.xlsx, data_only=True)
     # Tolerate exports that name the sheet differently (older files used
@@ -100,6 +167,7 @@ def main():
 
     headers = [c.value for c in ws[1]]
     hubs = []
+    stats = {"matched": 0, "mismatched": [], "missing": 0}
     for r in ws.iter_rows(min_row=2, values_only=True):
         row = dict(zip(headers, r))
         hub = build_hub(row)
@@ -107,6 +175,8 @@ def main():
         # coordinates); a missing HubNameHE is fine — it gets a fallback name.
         if hub["lat"] is None or hub["lng"] is None:
             continue
+        if by_mode is not None:
+            attach_by_mode(hub, row, by_mode, stats)
         hubs.append(hub)
 
     payload = json.dumps(hubs, ensure_ascii=False, indent=1)
@@ -116,6 +186,14 @@ def main():
     )
     Path(args.out).write_text(banner + "window.HUBS = " + payload + ";\n", encoding="utf-8")
     print(f"Wrote {len(hubs)} hubs -> {args.out}")
+    if by_mode is None:
+        print(f"No demand-by-mode file ({by_mode_path.name}); the drawer shows no split by mode.")
+    else:
+        print(f"Demand by mode ({by_mode_path.name}): {stats['matched']} hubs matched, "
+              f"{stats['missing']} not in the file, {len(stats['mismatched'])} with a different TotalDemand")
+        if stats["mismatched"]:
+            print("  WARNING: TotalDemand differs for groups "
+                  f"{stats['mismatched'][:20]}; are both files from the same run? Those hubs get no split.")
 
 
 if __name__ == "__main__":
