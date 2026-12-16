@@ -264,8 +264,8 @@ function applyFilters(){
 const detailEl=document.getElementById('detail');
 /* Demand by mode (hubs-data.js "demandByMode", from hub_demand_by_mode.xlsx).
    Each mode keeps one colour on every hub; the eight hues are a validated
-   categorical set. 'רכבת' is a rail station served by several rail modes, merged
-   into one entry by the pipeline. Buses, the Carmelit and any mode not listed are
+   categorical set. 'רכבת' is all rail (high-speed, interurban, suburban), which
+   the pipeline reports as one mode. Buses, the Carmelit and any mode not listed are
    a neutral grey: minor modes, not a series. */
 const SPLIT_COLORS = {'רק"ל':'#257de0','BRT':'#f47230','מטרו':'#00b894','רכבת פרברית':'#f2a600',
   'רכבת בינעירונית':'#ee7fac','רכבת מהירה':'#008a17','רכבל':'#6a4ce2','Cable Line':'#6a4ce2','רכבת':'#ec4647'};
@@ -282,7 +282,7 @@ function demandByModeHTML(h){
     `<i style="flex:${p.demand} 1 0;background:${splitColor(p.mode)}" title="${escA(tip(p))}"></i>`).join('');
   const notes=[];
   if(total && h.demandShared>0) notes.push(`${fmtPct(h.demandShared/total)} מהביקוש בתחנות המשרתות כמה אמצעים וחולק ביניהם לפי מספר הקווים.`);
-  if(parts.some(p=>p.mode==='רכבת')) notes.push('רכבת: תחנה שמשרתים בה כמה סוגי רכבות (מהירה, בינעירונית, פרברית); הביקוש בה לא מחולק ביניהם.');
+  if(parts.some(p=>p.mode==='רכבת')) notes.push('רכבת: כל שירותי הרכבת יחד (מהירה, בינעירונית, פרברית); הביקוש לא מחולק ביניהם.');
   if(h.demandOverride) notes.push('הביקוש עודכן ידנית באחת מתחנות המתח״ם; התיקון שויך לאמצעי של אותה תחנה.');
   return `
       <div class="dt-sec">
