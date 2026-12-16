@@ -2,29 +2,34 @@
 <html lang="he" dir="ltr">
 <head>
 <meta charset="utf-8" />
-<title>מפת המתח״מים — promo stage</title>
+<title>תעדוף מתח״מים — promo stage</title>
 <!--
   Film stage for the promotional video (promo/render.js drives it).
   Nothing here runs in real time: window.renderFrame(t) sets the camera and every
   overlay for time t (seconds) and resolves once the map tiles are loaded, so each
   frame is captured complete and the video is identical on every render.
+  stage.html?intro=1 adds the H3 intro before the main sequence.
 -->
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=block" rel="stylesheet" />
+<!-- Assistant only as the Hebrew fallback when Calibri itself is not available -->
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=block" rel="stylesheet" />
 <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
 <style>
+/* Calibri: the installed font, else promo/fonts/calibri*.ttf (not committed, licensed font),
+   else Carlito (its metric-compatible clone, Latin and digits only) */
+@font-face{font-family:'PromoCalibri';font-weight:400;src:local('Calibri'),url('fonts/calibri.ttf') format('truetype')}
+@font-face{font-family:'PromoCalibri';font-weight:700;src:local('Calibri Bold'),local('Calibri-Bold'),url('fonts/calibrib.ttf') format('truetype')}
 :root{
   --national:#B0432B; --metro:#DD9326; --urban:#3E769E;
   --cream:#F3EAD6; --ink:#14120E;
+  --font:'PromoCalibri','Calibri','Carlito','Assistant',sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
-body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
-.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
-#map{position:absolute;inset:0;background:#1b1c1e;z-index:0}
+body{font-family:var(--font);color:var(--cream);-webkit-font-smoothing:antialiased}
+#map{position:absolute;left:0;top:0;width:3840px;height:2160px;background:#1b1c1e;z-index:0;transform-origin:0 0}
 .leaflet-container{background:#1b1c1e;font-family:inherit}
 .base-dark{filter:brightness(.62) contrast(1.15) saturate(.5) sepia(.25)}
 .base-sat{filter:brightness(.72) contrast(1.06) saturate(.82)}
-.leaflet-control-attribution{display:none}
 
 /* hubs glow in their own colour */
 .hub-n{filter:drop-shadow(0 0 7px rgba(214,84,56,.9))}
@@ -32,6 +37,7 @@ body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-fon
 .hub-u{filter:drop-shadow(0 0 4px rgba(90,150,200,.7))}
 .line{filter:drop-shadow(0 0 3px rgba(243,234,214,.35))}
 .ring{filter:drop-shadow(0 0 4px rgba(243,234,214,.5))}
+.hex{transform-box:fill-box;transform-origin:center}
 
 /* overlays */
 .ov{position:absolute;pointer-events:none;z-index:10;direction:rtl}
@@ -42,63 +48,68 @@ body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-fon
 #black{inset:0;background:#000}
 
 #title{right:150px;top:330px;width:640px}
-.kicker{font-size:22px;font-weight:600;letter-spacing:.06em;color:#CDBF9F;display:flex;align-items:center;gap:14px}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.04em;color:#CDBF9F;display:flex;align-items:center;gap:14px}
 .kicker .bar{display:inline-block;height:2px;width:56px;background:var(--national)}
-#title h1{font-size:104px;line-height:1.02;margin:18px 0 22px;font-weight:900;color:#FBF4E4;text-shadow:0 4px 40px rgba(0,0,0,.55)}
-#title .sub{font-size:30px;font-weight:400;color:#E3D8BF;line-height:1.35}
+#title h1{font-size:118px;line-height:1;margin:18px 0 24px;font-weight:700;color:#FBF4E4;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+#title .sub{font-size:32px;font-weight:400;color:#E3D8BF;line-height:1.3}
 
-#legend{left:150px;top:380px;width:430px}
+#legend{left:150px;top:380px;width:440px}
 .leg-row{display:flex;align-items:center;gap:22px;margin:0 0 26px;direction:rtl}
 .leg-dot{width:22px;height:22px;border-radius:50%;flex:0 0 auto;border:2px solid #fff}
-.leg-num{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:64px;line-height:1;min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
-.leg-lbl{font-size:30px;font-weight:600;color:#EDE3CC}
-.leg-lbl small{display:block;font-size:19px;font-weight:400;color:#B9AD93}
-.leg-total{border-top:1px solid rgba(243,234,214,.28);padding-top:20px;font-size:24px;color:#D9CDB2}
-.leg-total b{font-family:"Frank Ruhl Libre",serif;font-size:34px;color:#FBF4E4;margin-left:8px}
+.leg-num{font-weight:700;font-size:68px;line-height:1;min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.leg-lbl{font-size:32px;font-weight:700;color:#EDE3CC}
+.leg-lbl small{display:block;font-size:20px;font-weight:400;color:#B9AD93}
+.leg-total{border-top:1px solid rgba(243,234,214,.28);padding-top:20px;font-size:25px;color:#D9CDB2}
+.leg-total b{font-size:36px;color:#FBF4E4;margin-left:8px}
 
-#area{left:130px;top:150px;width:720px}
-#area .k{font-size:22px;letter-spacing:.08em;color:#CDBF9F;font-weight:600}
-#area h2{font-size:84px;margin:6px 0 18px;font-weight:900;color:#FBF4E4;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#h3cap{left:130px;bottom:110px;text-align:right}
+#h3cap .k{font-size:24px;font-weight:700;letter-spacing:.06em;color:#CDBF9F}
+#h3cap .r{font-size:96px;font-weight:700;color:#FBF4E4;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+#h3cap .u{font-size:24px;color:#B9AD93;margin-top:8px}
+
+#area{left:130px;top:105px;width:760px}
+#area .k{font-size:24px;letter-spacing:.06em;color:#CDBF9F;font-weight:700}
+#area h2{font-size:92px;margin:6px 0 18px;font-weight:700;color:#FBF4E4;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .chips{display:flex;gap:12px;flex-wrap:wrap}
-.chip{display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:40px;background:rgba(20,18,14,.62);border:1px solid rgba(243,234,214,.22);font-size:24px;font-weight:600;backdrop-filter:blur(6px)}
+.chip{display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:40px;background:rgba(20,18,14,.62);border:1px solid rgba(243,234,214,.22);font-size:25px;font-weight:700;backdrop-filter:blur(6px)}
 .chip i{width:13px;height:13px;border-radius:50%;display:inline-block}
-.chip b{font-family:"Frank Ruhl Libre",serif;font-size:28px;font-weight:900}
+.chip b{font-size:30px;font-weight:700}
 
-.lbl{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:21px;font-weight:700;color:#FBF4E4;
-  padding:5px 13px;border-radius:7px;background:rgba(16,14,11,.72);border:1px solid rgba(243,234,214,.18);text-shadow:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:22px;font-weight:700;color:#FBF4E4;
+  padding:5px 13px;border-radius:7px;background:rgba(16,14,11,.72);border:1px solid rgba(243,234,214,.18)}
 .lbl::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:rgba(243,234,214,.5)}
-.ringlbl{position:absolute;transform:translate(-50%,-50%);font-size:18px;font-weight:700;color:#FBF4E4;padding:2px 10px;border-radius:20px;background:rgba(16,14,11,.7);border:1px solid rgba(243,234,214,.35)}
+.ringlbl{position:absolute;transform:translate(-50%,-50%);font-size:19px;font-weight:700;color:#FBF4E4;padding:2px 10px;border-radius:20px;background:rgba(16,14,11,.7);border:1px solid rgba(243,234,214,.35)}
 
 #card{left:120px;top:170px;width:600px;padding:40px 44px 38px;border-radius:22px;
   background:linear-gradient(160deg,rgba(28,25,20,.9),rgba(14,13,10,.9));border:1px solid rgba(243,234,214,.18);
   box-shadow:0 40px 90px -30px rgba(0,0,0,.85);backdrop-filter:blur(10px)}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:30px;background:var(--national);color:#fff;font-weight:700;font-size:21px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:30px;background:var(--national);color:#fff;font-weight:700;font-size:22px}
 .pill i{width:9px;height:9px;border-radius:50%;background:#fff;display:inline-block}
-#card h3{font-size:52px;line-height:1.08;margin:18px 0 6px;font-weight:900;color:#FBF4E4}
-#card .where{font-size:22px;color:#B9AD93;margin-bottom:26px}
+#card h3{font-size:47px;white-space:nowrap;line-height:1.05;margin:18px 0 6px;font-weight:700;color:#FBF4E4}
+#card .where{font-size:23px;color:#B9AD93;margin-bottom:26px}
 .big{display:flex;align-items:baseline;gap:14px;border-top:1px solid rgba(243,234,214,.16);padding-top:22px}
-.big .n{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:86px;line-height:1;color:#FBF4E4;font-variant-numeric:tabular-nums}
-.big .u{font-size:24px;color:#D9CDB2;line-height:1.2}
+.big .n{font-weight:700;font-size:92px;line-height:1;color:#FBF4E4;font-variant-numeric:tabular-nums}
+.big .u{font-size:25px;color:#D9CDB2;line-height:1.2}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:26px 0 24px}
 .stat{padding:14px 16px;border-radius:14px;background:rgba(243,234,214,.06);border:1px solid rgba(243,234,214,.1)}
-.stat .n{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:40px;line-height:1.05;color:#FBF4E4;font-variant-numeric:tabular-nums}
-.stat .u{font-size:17px;color:#B9AD93;margin-top:4px;white-space:nowrap}
+.stat .n{font-weight:700;font-size:44px;line-height:1.05;color:#FBF4E4;font-variant-numeric:tabular-nums}
+.stat .u{font-size:18px;color:#B9AD93;margin-top:4px;white-space:nowrap}
 .modes{display:flex;flex-wrap:wrap;gap:9px}
-.mode{padding:7px 15px;border-radius:9px;font-size:20px;font-weight:700;background:rgba(243,234,214,.1);border:1px solid rgba(243,234,214,.22);color:#F3EAD6}
+.mode{padding:7px 15px;border-radius:9px;font-size:21px;font-weight:700;background:rgba(243,234,214,.1);border:1px solid rgba(243,234,214,.22);color:#F3EAD6}
 
 #bug{right:70px;bottom:52px;display:flex;align-items:center;gap:16px}
 .crest{width:52px;height:52px;border-radius:12px;background:linear-gradient(150deg,#2b261e,#423a2e);display:grid;place-items:center;color:#F3EAD6;border:1px solid rgba(243,234,214,.2)}
 .crest svg{width:28px;height:28px}
-#bug .t{font-size:20px;line-height:1.25;color:#D9CDB2}
-#bug .t b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:26px;color:#FBF4E4;font-weight:900}
+#bug .t{font-size:21px;line-height:1.25;color:#D9CDB2}
+#bug .t b{display:block;font-size:28px;color:#FBF4E4;font-weight:700}
 #attr{left:22px;bottom:14px;font-size:13px;color:rgba(243,234,214,.55);direction:ltr}
 
 #end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #end .crest{width:96px;height:96px;border-radius:22px;margin-bottom:34px}
 #end .crest svg{width:52px;height:52px}
-#end h1{font-size:120px;margin:0 0 14px;font-weight:900;color:#FBF4E4;line-height:1}
-#end .sub{font-size:34px;color:#E3D8BF}
-#end .k{margin-top:40px;font-size:24px;letter-spacing:.08em;color:#B9AD93;font-weight:600}
+#end h1{font-size:132px;margin:0 0 14px;font-weight:700;color:#FBF4E4;line-height:1}
+#end .sub{font-size:36px;color:#E3D8BF}
+#end .k{margin-top:40px;font-size:25px;letter-spacing:.06em;color:#B9AD93;font-weight:700}
 #end .rule{width:0;height:2px;background:var(--national);margin:30px auto 0}
 </style>
 </head>
@@ -109,28 +120,34 @@ body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-fon
 <div id="shadeR" class="ov"></div>
 <div id="shadeL" class="ov"></div>
 
+<div id="h3cap" class="ov">
+  <div class="k">רשת משושים H3</div>
+  <div class="r" id="h3res">4</div>
+  <div class="u">רזולוציה</div>
+</div>
+
 <div id="title" class="ov">
   <div class="kicker"><span class="bar"></span>נתיבי איילון · חטיבת תוכנית אב</div>
-  <h1 class="serif">מפת<br/>המתח״מים</h1>
-  <div class="sub">תיעדוף מרכזי התחבורה המשולבים<br/>ברשת התחבורה הציבורית 2050</div>
+  <h1>תעדוף<br/>מתח״מים</h1>
+  <div class="sub">מרכזי התחבורה המשולבים<br/>ברשת התחבורה הציבורית 2050</div>
 </div>
 
 <div id="legend" class="ov">
   <div class="leg-row" data-tier="0"><span class="leg-dot" style="background:var(--national)"></span><span class="leg-num" id="c0">0</span><span class="leg-lbl">ארצי<small>מעל 50 אלף נוסעים ביום</small></span></div>
   <div class="leg-row" data-tier="1"><span class="leg-dot" style="background:var(--metro)"></span><span class="leg-num" id="c1">0</span><span class="leg-lbl">מטרופוליני<small>5–50 אלף נוסעים ביום</small></span></div>
   <div class="leg-row" data-tier="2"><span class="leg-dot" style="background:var(--urban)"></span><span class="leg-num" id="c2">0</span><span class="leg-lbl">עירוני<small>שער שכונתי לרשת</small></span></div>
-  <div class="leg-total" id="legTotal"><b id="cT">0</b>מתח״מים מדורגים · מטרו, רכבת, רק״ל ו־BRT</div>
+  <div class="leg-total" id="legTotal"><b id="cT">0</b>מתח״מים בכל הארץ · מטרו, רכבת, רק״ל ו־BRT</div>
 </div>
 
 <div id="area" class="ov">
   <div class="k">מטרופולין</div>
-  <h2 class="serif">תל אביב</h2>
+  <h2>תל אביב</h2>
   <div class="chips" id="areaChips"></div>
 </div>
 
 <div id="card" class="ov">
   <span class="pill"><i></i><span id="cardPill"></span></span>
-  <h3 class="serif" id="cardName"></h3>
+  <h3 id="cardName"></h3>
   <div class="where" id="cardWhere"></div>
   <div class="big"><span class="n" id="cardDemand">0</span><span class="u">נוסעים ביום<br/>תחזית 2050</span></div>
   <div class="stats">
@@ -143,13 +160,13 @@ body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-fon
 
 <div id="bug" class="ov">
   <div class="crest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="2.6"/><path d="M12 2.5C7.6 2.5 4 6 4 10.3c0 5.2 8 11.2 8 11.2s8-6 8-11.2C20 6 16.4 2.5 12 2.5Z"/></svg></div>
-  <div class="t"><b>מפת המתח״מים</b>תיעדוף מרכזי תחבורה משולבים</div>
+  <div class="t"><b>תעדוף מתח״מים</b>מרכזי תחבורה משולבים · 2050</div>
 </div>
 <div id="attr" class="ov"></div>
 
 <div id="end" class="ov">
   <div class="crest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="2.6"/><path d="M12 2.5C7.6 2.5 4 6 4 10.3c0 5.2 8 11.2 8 11.2s8-6 8-11.2C20 6 16.4 2.5 12 2.5Z"/></svg></div>
-  <h1 class="serif">מפת המתח״מים</h1>
+  <h1>תעדוף מתח״מים</h1>
   <div class="sub" id="endSub"></div>
   <div class="rule" id="endRule"></div>
   <div class="k">נתיבי איילון · חטיבת תוכנית אב · אגף מודלים</div>
@@ -157,10 +174,18 @@ body{font-family:"Assistant",system-ui,sans-serif;color:var(--cream);-webkit-fon
 <div id="black" class="ov"></div>
 
 <script src="../vendor/leaflet/leaflet.js"></script>
-<script src="../hubs-data.js"></script>
+<script src="hubs-data.js"></script>
+<script src="h3-intro.js"></script>
 <script>
+/* ───────── timeline ─────────
+   `t` is video time. The main sequence runs on tm = t − INTRO, so its cues read the
+   same with or without the intro. */
+const INTRO=/[?&]intro=1/.test(location.search)?2.9:0;
+const MAIN=15;
+window.TOTAL=INTRO+MAIN;
+
 /* ───────── data ───────── */
-const W=1920, H=1080;
+const W=1920, H=1080, MW=3840, MH=2160;   // frame, and the (larger) Leaflet map behind it
 const TIERS=[
   {key:'ארצי',cls:'hub-n',color:'#C24A30'},
   {key:'מטרופוליני',cls:'hub-m',color:'#E39A2B'},
@@ -186,8 +211,8 @@ const eO=k=>1-Math.pow(1-k,3);                               // cubic out
 const eO5=k=>1-Math.pow(1-k,5);
 const eBack=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
 const eSine=k=>-(Math.cos(Math.PI*k)-1)/2;
-/* fade in over [a,b], out over [c,d] */
 const env=(t,a,b,c=1e9,d=1e9)=>Math.min(eSine(prog(t,a,b)),1-eSine(prog(t,c,d)));
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return ((h>>>0)%10000)/10000;};
 
 /* ───────── map ───────── */
 const map=L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:0,zoomDelta:0.1,
@@ -195,13 +220,14 @@ const map=L.map('map',{zoomControl:false,attributionControl:false,zoomSnap:0,zoo
   minZoom:3,maxZoom:19}).setView([32.1,34.95],9);
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const darkBase=L.tileLayer(ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  {maxNativeZoom:16,maxZoom:19,className:'base-dark',keepBuffer:1}).addTo(map);
+  {maxNativeZoom:16,maxZoom:19,className:'base-dark',keepBuffer:0}).addTo(map);
 const satBase=L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  {maxNativeZoom:19,maxZoom:19,className:'base-sat',opacity:0,keepBuffer:1});
+  {maxNativeZoom:19,maxZoom:19,className:'base-sat',opacity:0,keepBuffer:0});
 let satOn=false;
 const ATTR_DARK='Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors';
 const ATTR_SAT='Imagery © Esri, Maxar, Earthstar Geographics';
 
+map.createPane('hex').style.zIndex=440;
 map.createPane('lines').style.zIndex=450;
 map.createPane('rings').style.zIndex=500;
 map.createPane('hubs').style.zIndex=620;
@@ -217,8 +243,8 @@ const lineLayers=LINES.map((f,i)=>{
   const lyr=L.polyline(f.geometry.coordinates.map(([x,y])=>[y,x]),
     {pane:'lines',color:'#F3EAD6',weight:w,opacity:o,className:'line',lineCap:'round',lineJoin:'round',interactive:false}).addTo(map);
   lyr.baseW=w; lyr.baseO=o; lyr.focus=nearFocus(f);
-  /* draw order: west→east sweep with a little noise, so the network "grows" across the country */
-  const xs=f.geometry.coordinates.map(c=>c[0]); const ys=f.geometry.coordinates.map(c=>c[1]);
+  /* draw order: north to south with a little noise, so the network "grows" down the country */
+  const ys=f.geometry.coordinates.map(c=>c[1]);
   lyr.delay=((33.2-Math.max(...ys))/2.2)*0.9 + ((i*37)%11)/11*0.25;
   return lyr;
 });
@@ -239,15 +265,28 @@ TIERS.forEach((T,ti)=>{
   const [a,b]=TIER_WIN[ti];
   arr.forEach((m,i)=>{ m.pop=a+(b-a-0.45)*(arr.length>1?i/(arr.length-1):0); });
 });
-/* national ripples at pop-in */
-const ripples=hubLayers.filter(m=>m.ti===0).map(m=>L.circleMarker(m.getLatLng(),
-  {pane:'rings',radius:1,fill:false,color:'#E8775B',weight:2,opacity:0,interactive:false}).addTo(map));
+const ripples=hubLayers.filter(m=>m.ti===0).map(m=>{
+  const rp=L.circleMarker(m.getLatLng(),{pane:'rings',radius:1,fill:false,color:'#E8775B',weight:2,opacity:0,interactive:false}).addTo(map);
+  rp.hubM=m; return rp; });
 
-/* focus hub: beacon, pulses and catchment rings */
+/* focus hub: pulses and catchment rings */
 const focusPulses=[0,1,2].map(()=>L.circleMarker(FOCUS_LL,{pane:'focus',radius:1,fill:false,color:'#FF9A7A',weight:2.5,opacity:0,interactive:false}).addTo(map));
 const RINGS=[500,1000,1500];
 const ringLayers=RINGS.map(r=>L.circle(FOCUS_LL,{pane:'rings',radius:1,color:'#FFF4DC',weight:2.6,opacity:0,
   dashArray:'2 9',fillColor:'#F3EAD6',fillOpacity:0,className:'ring',interactive:false}).addTo(map));
+
+/* ───────── H3 intro ─────────
+   Each resolution emerges cell by cell, then dissolves while the next, finer one emerges
+   inside it. The finest level holds the cells of the hubs themselves and gives way to
+   the hubs as each tier appears. Windows are in tm (negative = before the main sequence). */
+const HEX_WIN=[[-2.75,-1.85],[-2.05,-1.15],[-1.35,-0.4],[-0.7,null]];
+const hexLevels=INTRO&&window.H3_INTRO?window.H3_INTRO.levels.map((lv,li)=>({res:lv.res,cells:lv.cells.map(c=>{
+  const col=c.tier>=0?TIERS[c.tier].color:'#F3EAD6';
+  const p=L.polygon(c.b,{pane:'hex',color:'#F3EAD6',weight:1.2,opacity:0,fillColor:col,
+    fillOpacity:0,className:'hex',interactive:false,smoothFactor:0}).addTo(map);
+  /* stagger: north to south sweep plus a little scatter */
+  p.d=((33.4-c.c[0])/2.4)*0.28+hash(c.id)*0.16; p.tier=c.tier; p.n=c.n; p.li=li;
+  return p; })})):[];
 
 /* ───────── overlays ───────── */
 const $=id=>document.getElementById(id);
@@ -266,17 +305,16 @@ $('cardWhere').textContent=`מטרופולין ${FOCUS.metro} · ${FOCUS.ring}`;
 const MODE_LABELS={'Cable Line':'רכבלית','פוניקולר':'כרמלית'};
 const focusModes=[...new Set((FOCUS.modes||'').split(',').map(s=>s.trim()).filter(Boolean))];
 $('cardModes').innerHTML=focusModes.map(m=>`<span class="mode">${MODE_LABELS[m]||m}</span>`).join('');
-$('endSub').textContent=`${HUBS.length} מתח״מים · שלוש רמות · מדד אחד שקוף לתיעדוף`;
+$('endSub').textContent=`${HUBS.length} מתח״מים · שלוש רמות · מדד אחד שקוף לתעדוף`;
 
-/* name tags at the metro view: the national hubs of the area, Savidor last (it stays) */
-const shortName=n=>n.replace(/^תחנת רכבת\s+/,'').replace(/^מרכזית\s+/,'מרכזית ');
-const tagHubs=[];   // greedy by demand, at least 5 km apart so the tags never stack
+/* name tags at the metro view: the national hubs of the area, at least 5 km apart */
+const shortName=n=>n.replace(/^תחנת רכבת\s+/,'');
+const tagHubs=[];
 national.filter(h=>h.metro===AREA&&h!==FOCUS).sort((a,b)=>b.demand-a.demand).forEach(h=>{
   if([FOCUS,...tagHubs].every(o=>L.latLng(o.lat,o.lng).distanceTo([h.lat,h.lng])>5000)) tagHubs.push(h); });
-const tags=[...tagHubs.map(h=>({h,el:mk('lbl',shortName(h.name))})),{h:FOCUS,el:mk('lbl',shortName(FOCUS.name)),focus:true}];
 function mk(cls,txt){const d=document.createElement('div');d.className=cls;d.textContent=txt;$('labels').appendChild(d);return d;}
+const tags=[...tagHubs.map(h=>({h,el:mk('lbl',shortName(h.name))})),{h:FOCUS,el:mk('lbl',shortName(FOCUS.name)),focus:true}];
 const ringTags=RINGS.map(r=>mk('ringlbl',r>=1000?`${r/1000} ק״מ`:`${r} מ׳`));
-ringTags[0].textContent='500 מ׳';
 
 /* ───────── camera ───────── */
 /* van Wijk & Nuij smooth zoom-pan, the same path as Leaflet's flyTo, but sampled by us */
@@ -296,125 +334,174 @@ function flyPath(A,B){
 const focusView=(z,dx)=>({c:map.unproject(map.project(FOCUS_LL,z).subtract([dx,0]),z),z});
 const lin=(A,B)=>k=>({c:L.latLng(lerp(A.c.lat,B.c.lat,k),lerp(A.c.lng,B.c.lng,k)),z:lerp(A.z,B.z,k)});
 
-const V0={c:L.latLng(32.135,34.985),z:8.95};
+const V0={c:L.latLng(32.135,34.985),z:INTRO?8.8:8.95};
 const V1={c:L.latLng(32.115,34.93),z:9.2};
 const V2={c:L.latLng(32.055,34.835),z:11.05};
 const V3={c:L.latLng(32.06,34.825),z:11.2};
 const DX=210;
 const V4=focusView(14.45,DX);
+const V5=focusView(15.05,DX);
+/* [start, end, path, easing, anchor]: slow segments keep one Leaflet view (anchor) for
+   their whole length, so the camera moves only by a sub-pixel CSS transform */
 const segs=[
-  [0.0, 4.5, lin(V0,V1), k=>k],
-  [4.5, 7.9, flyPath(V1,V2), eIO],
-  [7.9, 8.5, lin(V2,V3), k=>k],
-  [8.5, 11.3, flyPath(V3,V4), eIO],
-  [11.3,15.2, k=>focusView(lerp(14.45,15.05,k),DX), eO],
+  [-INTRO, 4.5, lin(V0,V1), k=>k, V1],
+  [4.5, 7.9, flyPath(V1,V2), eIO, null],
+  [7.9, 8.5, lin(V2,V3), k=>k, V3],
+  [8.5, 11.3, flyPath(V3,V4), eIO, null],
+  [11.3,MAIN+0.2, k=>focusView(lerp(14.45,15.05,k),DX), eO, V5],
 ];
-function camera(t){
-  for(const [a,b,f,e] of segs){ if(t<=b||b===segs[segs.length-1][1]) return f(e(prog(t,a,b))); }
+const segAt=tm=>segs.find(s=>tm<=s[1])||segs[segs.length-1];
+const camera=tm=>{ const [a,b,f,e]=segAt(tm); return f(e(prog(tm,a,b))); };
+
+/* where the camera's view sits on the anchored map: frame = T + s · (map container point) */
+function viewTransform(cam,anc){
+  const s=Math.pow(2,cam.z-anc.z);
+  const pc=map.project(cam.c,anc.z).subtract(map.project(anc.c,anc.z)).add([MW/2,MH/2]);
+  return {s,tx:W/2-s*pc.x,ty:H/2-s*pc.y};
 }
+const covers=v=>v.tx<=0&&v.ty<=0&&v.tx+v.s*MW>=W&&v.ty+v.s*MH>=H&&v.s<=1.06&&v.s>=0.55;
+/* the anchor schedule is worked out once from the camera path alone, so any frame
+   renders the same whether or not the frames before it were rendered */
+const ANCHORS=(()=>{
+  const out=[]; let cur=null, curSeg=null;
+  for(let tm=-INTRO;tm<=MAIN+1e-9;tm+=1/240){
+    const sg=segAt(tm), cam=camera(tm);
+    if(sg[4]){ if(curSeg!==sg){ cur=sg[4]; curSeg=sg; out.push({tm,a:cur}); } continue; }
+    curSeg=sg;
+    if(!cur||!covers(viewTransform(cam,cur))){
+      const ahead=camera(Math.min(tm+0.15,MAIN));
+      const zIn=ahead.z>=cam.z;
+      cur={c:L.latLng(cam.c.lat,cam.c.lng),z:zIn?cam.z+0.55:cam.z-0.03};
+      out.push({tm,a:cur});
+    }
+  }
+  return out;
+})();
+const anchorAt=tm=>{ let a=ANCHORS[0].a; for(const x of ANCHORS){ if(x.tm<=tm+1e-9) a=x.a; else break; } return a; };
+let shownAnchor=null;
 
 /* ───────── frame ───────── */
 function setOpacity(el,o,transform){ el.style.opacity=o; if(transform!=null) el.style.transform=transform; el.style.visibility=o<=0.001?'hidden':'visible'; }
 function countUp(el,v,k,fmt=x=>nf.format(Math.round(x))){ el.textContent=fmt(v*eO(clamp(k))); }
 
 function render(t){
-  const cam=camera(t);
-  map.setView(cam.c,cam.z,{animate:false,reset:false});
+  const tm=t-INTRO;
+  const cam=camera(tm), anc=anchorAt(tm);
+  if(anc!==shownAnchor){ map.setView(anc.c,anc.z,{animate:false}); shownAnchor=anc; }
+  const V=viewTransform(cam,anc), S=V.s;
+  $('map').style.transform=`translate(${V.tx}px,${V.ty}px) scale(${S})`;
+  const toScreen=ll=>{ const p=map.latLngToContainerPoint(ll); return L.point(V.tx+S*p.x,V.ty+S*p.y); };
   const z=cam.z;
 
   /* basemap: dark → satellite on the dive */
-  const sat=eSine(prog(t,9.7,11.2));
+  const sat=eSine(prog(tm,9.7,11.2));
   if(sat>0&&!satOn){ satBase.addTo(map); satOn=true; }
   satBase.setOpacity(sat);
   $('attr').textContent=sat>0.5?ATTR_SAT:ATTR_DARK;
 
-  /* lines draw on, west to east, then settle; near the focus they brighten on the dive */
-  const dive=eSine(prog(t,9.2,11.0));
+  /* H3 intro */
+  hexLevels.forEach((lv,li)=>{
+    const [a,out]=HEX_WIN[li];
+    lv.cells.forEach(p=>{
+      const kin=prog(tm,a+p.d,a+p.d+0.45);
+      /* the finest level gives way to the hubs, tier by tier */
+      const o0=out!=null?out+p.d*0.6:(TIER_WIN[Math.max(p.tier,0)][0]+p.d*0.8);
+      const kout=prog(tm,o0,o0+0.5);
+      const vis=eO(kin)*(1-eSine(kout));
+      const sc=(kin<1?0.45+0.55*eBack(kin):1)*(1+0.12*eO(kout));
+      const fillO=p.tier>=0?0.30+0.08*Math.min(p.n,4):0.05;
+      if(vis<=0.002){ p.setStyle({opacity:0,fillOpacity:0}); return; }
+      p.setStyle({opacity:0.55*vis,fillOpacity:fillO*vis,weight:1.2/S});
+      if(p._path) p._path.style.transform=`scale(${sc})`;
+    });
+  });
+  const activeLv=HEX_WIN.reduce((acc,[a],i)=>tm>=a+0.15?i:acc,0);
+  if(hexLevels.length){ $('h3res').textContent=hexLevels[activeLv].res; }
+  setOpacity($('h3cap'),INTRO?env(tm,-2.6,-2.2,-0.15,0.35):0);
+
+  /* lines draw in, north to south; near the focus they brighten on the dive */
+  const dive=eSine(prog(tm,9.2,11.0));
   lineLayers.forEach(l=>{
-    const p=eIO(prog(t,0.35+l.delay,1.55+l.delay));
+    const p=eIO(prog(tm,0.35+l.delay,1.55+l.delay));
     const path=l._path; if(!path) return;
     if(p<1){ const len=path.getTotalLength()||1; path.style.strokeDasharray=len+' '+len; path.style.strokeDashoffset=len*(1-p); }
     else { path.style.strokeDasharray=''; path.style.strokeDashoffset=''; }
-    if(l.focus) l.setStyle({weight:l.baseW*(1+dive*0.5),opacity:Math.min(.9,l.baseO+dive*0.4)});
-    else l.setStyle({weight:l.baseW,opacity:l.baseO*(1-dive*0.6)});
+    if(l.focus) l.setStyle({weight:l.baseW*(1+dive*0.5)/S,opacity:Math.min(.9,l.baseO+dive*0.4)});
+    else l.setStyle({weight:l.baseW/S,opacity:l.baseO*(1-dive*0.6)});
   });
 
-  /* hubs: pop in, scale gently with zoom, others recede on the dive */
+  /* hubs: pop in, scale gently with zoom, others recede on the dive (sizes in frame px) */
   const zScale=z<10?0.78+0.22*prog(z,9,10):1+0.06*prog(z,10,11.5);
-  const recede=eSine(prog(t,8.7,10.4));
+  const recede=eSine(prog(tm,8.7,10.4));
   hubLayers.forEach(m=>{
-    const k=prog(t,m.pop,m.pop+0.55);
+    const k=prog(tm,m.pop,m.pop+0.55);
     const s=k<=0?0:eBack(k);
     const isF=m.hub===FOCUS;
-    let r=m.r0*zScale*s;
-    let fo=.88, so=1;
-    if(isF){ r=lerp(r,30,eSine(prog(t,8.8,11.0))); }
+    let r=m.r0*zScale*s, fo=.88, so=1;
+    if(isF){ r=lerp(r,30,eSine(prog(tm,8.8,11.0))); }
     else { fo=.88*(1-recede*0.45); so=1-recede*0.4; r*=1+recede*0.2; }
-    m.setRadius(Math.max(r,0.01)); m.setStyle({fillOpacity:k<=0?0:fo,opacity:k<=0?0:so,weight:isF?lerp(1.3,3,recede):1.3});
+    m.setRadius(Math.max(r,0.01)/S);
+    m.setStyle({fillOpacity:k<=0?0:fo,opacity:k<=0?0:so,weight:(isF?lerp(1.3,3,recede):1.3)/S});
   });
-  ripples.forEach((rp,i)=>{
-    const m=hubLayers.find(h=>h.ti===0&&h.getLatLng().equals(rp.getLatLng()));
-    const k=prog(t,m.pop+0.05,m.pop+1.25);
-    rp.setRadius(1+eO(k)*34); rp.setStyle({opacity:k<=0||k>=1?0:(1-k)*0.85});
+  ripples.forEach(rp=>{
+    const k=prog(tm,rp.hubM.pop+0.05,rp.hubM.pop+1.25);
+    rp.setRadius((1+eO(k)*34)/S); rp.setStyle({weight:2/S,opacity:k<=0||k>=1?0:(1-k)*0.85});
   });
 
   /* focus: pulses and catchment rings */
   focusPulses.forEach((p,i)=>{
-    const ph=((t-10.2)/1.7+i/3)%1; const on=t>10.2;
-    p.setRadius(30+eO(ph)*70); p.setStyle({opacity:on?(1-ph)*0.75*eSine(prog(t,10.2,10.8)):0});
+    const ph=((tm-10.2)/1.7+i/3)%1; const on=tm>10.2;
+    p.setRadius((30+eO(ph)*70)/S); p.setStyle({weight:2.5/S,opacity:on?(1-ph)*0.75*eSine(prog(tm,10.2,10.8)):0});
   });
   RINGS.forEach((R,i)=>{
-    const k=eO5(prog(t,10.55+i*0.28,11.85+i*0.28));
+    const k=eO5(prog(tm,10.55+i*0.28,11.85+i*0.28));
     ringLayers[i].setRadius(Math.max(R*k,1));
-    ringLayers[i].setStyle({opacity:k>0?Math.min(1,k*3):0,fillOpacity:k>0?0.06:0});
-    const ll=L.latLng(FOCUS.lat+(R*k)/111320,FOCUS.lng); const pt=map.latLngToContainerPoint(ll);
-    const o=env(t,11.2+i*0.28,11.7+i*0.28,13.55,14.1);
-    ringTags[i].style.left=pt.x+'px'; ringTags[i].style.top=pt.y+'px'; setOpacity(ringTags[i],o);
+    ringLayers[i].setStyle({weight:2.6/S,dashArray:`${2/S} ${9/S}`,opacity:k>0?Math.min(1,k*3):0,fillOpacity:k>0?0.06:0});
+    const pt=toScreen(L.latLng(FOCUS.lat+(R*k)/111320,FOCUS.lng));
+    ringTags[i].style.left=pt.x+'px'; ringTags[i].style.top=pt.y+'px';
+    setOpacity(ringTags[i],env(tm,11.2+i*0.28,11.7+i*0.28,13.55,14.1));
   });
 
   /* name tags (metro view) */
   tags.forEach((g,i)=>{
-    const pt=map.latLngToContainerPoint([g.h.lat,g.h.lng]);
+    const pt=toScreen([g.h.lat,g.h.lng]);
     const r=baseRadius(g.h)*zScale;
     const a=6.6+i*0.07;
     const edge=clamp((pt.y-90)/60)*clamp((H-90-pt.y)/60);    // keep clear of the frame edges
-    const o=(g.focus?env(t,a,a+0.4,9.6,10.1):env(t,a,a+0.4,8.55,8.95))*(g.focus?1:edge);
+    const o=(g.focus?env(tm,a,a+0.4,9.6,10.1):env(tm,a,a+0.4,8.55,8.95))*(g.focus?1:edge);
     g.el.style.left=pt.x+'px'; g.el.style.top=(pt.y-r-10)+'px';
-    setOpacity(g.el,o,`translate(-50%,-100%) translateY(${(1-eO(prog(t,a,a+0.4)))*10}px)`);
+    setOpacity(g.el,o,`translate(-50%,-100%) translateY(${(1-eO(prog(tm,a,a+0.4)))*10}px)`);
     if(g.focus){ g.el.style.borderColor='rgba(232,119,91,.8)'; g.el.style.background='rgba(110,34,20,.85)'; }
   });
 
   /* overlays */
-  setOpacity($('black'),1-eSine(prog(t,0,0.9)));
-  const titleO=env(t,0.45,1.35,4.35,4.95);
-  setOpacity($('title'),titleO,`translateX(${(1-eO(prog(t,0.45,1.5)))*-40}px)`);
-  setOpacity($('shadeR'),env(t,0.2,1.0,4.4,5.2));
-  const legO=env(t,1.0,1.6,4.35,4.95);
-  setOpacity($('legend'),legO,`translateX(${(1-eO(prog(t,1.0,1.7)))*40}px)`);
-  setOpacity($('shadeL'),Math.max(env(t,0.9,1.6,4.4,5.2),env(t,6.4,7.1,8.4,9.0)*0.8,env(t,10.9,11.6,13.5,14.1)));
-  [0,1,2].forEach(i=>{ const [a,b]=TIER_WIN[i]; countUp($('c'+i),byTier[i],prog(t,a,b+0.3));
-    const row=document.querySelector(`.leg-row[data-tier="${i}"]`); setOpacity(row,eSine(prog(t,a-0.15,a+0.25))); });
-  countUp($('cT'),HUBS.length,prog(t,1.15,3.9)); setOpacity($('legTotal'),eSine(prog(t,2.9,3.4)));
+  setOpacity($('black'),1-eSine(prog(t,0,INTRO?0.55:0.9)));
+  setOpacity($('title'),env(tm,0.45,1.35,4.35,4.95),`translateX(${(1-eO(prog(tm,0.45,1.5)))*-40}px)`);
+  setOpacity($('shadeR'),env(tm,0.2,1.0,4.4,5.2));
+  setOpacity($('legend'),env(tm,1.0,1.6,4.35,4.95),`translateX(${(1-eO(prog(tm,1.0,1.7)))*40}px)`);
+  setOpacity($('shadeL'),Math.max(env(tm,0.9,1.6,4.4,5.2),env(tm,6.4,7.1,8.4,9.0)*0.8,env(tm,10.9,11.6,13.5,14.1)));
+  [0,1,2].forEach(i=>{ const [a,b]=TIER_WIN[i]; countUp($('c'+i),byTier[i],prog(tm,a,b+0.3));
+    setOpacity(document.querySelector(`.leg-row[data-tier="${i}"]`),eSine(prog(tm,a-0.15,a+0.25))); });
+  countUp($('cT'),HUBS.length,prog(tm,1.15,3.9)); setOpacity($('legTotal'),eSine(prog(tm,2.9,3.4)));
 
-  setOpacity($('area'),env(t,6.7,7.3,8.45,8.95),`translateY(${(1-eO(prog(t,6.7,7.4)))*24}px)`);
-  document.querySelectorAll('#areaChips .chip').forEach((c,i)=>setOpacity(c,eSine(prog(t,6.95+i*0.09,7.35+i*0.09))));
+  setOpacity($('area'),env(tm,6.7,7.3,8.45,8.95),`translateY(${(1-eO(prog(tm,6.7,7.4)))*24}px)`);
+  document.querySelectorAll('#areaChips .chip').forEach((c,i)=>setOpacity(c,eSine(prog(tm,6.95+i*0.09,7.35+i*0.09))));
 
-  const cardIn=prog(t,11.0,11.75);
-  setOpacity($('card'),env(t,11.0,11.6,13.5,14.05),`translateX(${(1-eO5(cardIn))*-60}px)`);
-  countUp($('cardDemand'),FOCUS.demand,prog(t,11.25,12.6));
-  countUp($('cardModesN'),focusModes.length,prog(t,11.35,12.2));
-  countUp($('cardPop'),FOCUS.pop,prog(t,11.45,12.7),fmtK);
-  countUp($('cardEmp'),FOCUS.emp,prog(t,11.55,12.8),fmtK);
-  document.querySelectorAll('#cardModes .mode').forEach((c,i)=>setOpacity(c,eSine(prog(t,11.9+i*0.1,12.3+i*0.1)),`translateY(${(1-eO(prog(t,11.9+i*0.1,12.4+i*0.1)))*10}px)`));
+  setOpacity($('card'),env(tm,11.0,11.6,13.5,14.05),`translateX(${(1-eO5(prog(tm,11.0,11.75)))*-60}px)`);
+  countUp($('cardDemand'),FOCUS.demand,prog(tm,11.25,12.6));
+  countUp($('cardModesN'),focusModes.length,prog(tm,11.35,12.2));
+  countUp($('cardPop'),FOCUS.pop,prog(tm,11.45,12.7),fmtK);
+  countUp($('cardEmp'),FOCUS.emp,prog(tm,11.55,12.8),fmtK);
+  document.querySelectorAll('#cardModes .mode').forEach((c,i)=>setOpacity(c,eSine(prog(tm,11.9+i*0.1,12.3+i*0.1)),`translateY(${(1-eO(prog(tm,11.9+i*0.1,12.4+i*0.1)))*10}px)`));
 
-  setOpacity($('bug'),env(t,5.0,5.6,13.4,13.9));
+  setOpacity($('bug'),env(tm,5.0,5.6,13.4,13.9));
   setOpacity($('attr'),0.9);
   setOpacity($('vignette'),1);
 
-  const endO=eSine(prog(t,13.55,14.25));
-  setOpacity($('end'),endO,`scale(${1.04-0.04*eO(prog(t,13.55,14.6))})`);
+  const endO=eSine(prog(tm,13.55,14.25));
+  setOpacity($('end'),endO,`scale(${1.04-0.04*eO(prog(tm,13.55,14.6))})`);
   $('end').style.background=`rgba(10,9,7,${0.72*endO})`;
-  $('endRule').style.width=(eO(prog(t,13.9,14.7))*280)+'px';
+  $('endRule').style.width=(eO(prog(tm,13.9,14.7))*280)+'px';
 }
 
 /* resolves when every tile in view has loaded (or after a timeout, reported) */
@@ -432,10 +519,12 @@ function tilesSettled(timeout=20000){
 }
 window.renderFrame=async t=>{ render(t); return await tilesSettled(); };
 window.stageReady=(async()=>{
+  map.invalidateSize();
   await document.fonts.ready;
-  await Promise.all(['400 20px Assistant','600 20px Assistant','700 20px Assistant','800 20px Assistant',
-    '900 20px "Frank Ruhl Libre"','700 20px "Frank Ruhl Libre"'].map(f=>document.fonts.load(f,'אבג123')));
-  return true;
+  await Promise.all(['400 20px PromoCalibri','700 20px PromoCalibri','400 20px Assistant','700 20px Assistant']
+    .map(f=>document.fonts.load(f,'אבג123').catch(()=>null)));
+  const calibri=[...document.fonts].some(f=>f.family.replace(/['"]/g,'')==='PromoCalibri'&&f.status==='loaded');
+  return {calibri,total:window.TOTAL,anchors:ANCHORS.length};
 })();
 </script>
 </body>
