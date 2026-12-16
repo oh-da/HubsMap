@@ -142,10 +142,6 @@ window.HUBS = [
     "demand": 145264
    },
    {
-    "mode": "רכבת פרברית",
-    "demand": 0
-   },
-   {
     "mode": "רק\"ל",
     "demand": 34040
    },
@@ -870,7 +866,7 @@ window.HUBS = [
   "emp_1000_1500": 24569.4,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 17148
    },
    {
@@ -1613,7 +1609,7 @@ window.HUBS = [
   "emp_1000_1500": 4450.66,
   "demandByMode": [
    {
-    "mode": "רכבת בינעירונית",
+    "mode": "רכבת",
     "demand": 11744
    },
    {
@@ -1971,7 +1967,7 @@ window.HUBS = [
   "emp_1000_1500": 36295.88,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 12775
    },
    {
@@ -2146,7 +2142,7 @@ window.HUBS = [
   "emp_1000_1500": 18231.03,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 33386
    },
    {
@@ -2181,7 +2177,7 @@ window.HUBS = [
   "emp_1000_1500": 2054.44,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 28960
    },
    {
@@ -2294,7 +2290,7 @@ window.HUBS = [
   "emp_1000_1500": 5850.11,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 7194
    },
    {
@@ -2438,7 +2434,7 @@ window.HUBS = [
   "emp_1000_1500": 9320.94,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 13680
    },
    {
@@ -2477,7 +2473,7 @@ window.HUBS = [
   "emp_1000_1500": 21127.01,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 20705
    },
    {
@@ -2582,7 +2578,7 @@ window.HUBS = [
   "emp_1000_1500": 4089.65,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 2963
    },
    {
@@ -2691,7 +2687,7 @@ window.HUBS = [
   "emp_1000_1500": 12567.85,
   "demandByMode": [
    {
-    "mode": "רכבת בינעירונית",
+    "mode": "רכבת",
     "demand": 6851
    },
    {
@@ -3014,7 +3010,7 @@ window.HUBS = [
   "emp_1000_1500": 8971.71,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 14518
    },
    {
@@ -3049,7 +3045,7 @@ window.HUBS = [
   "emp_1000_1500": 22296.74,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 64985
    },
    {
@@ -3683,7 +3679,7 @@ window.HUBS = [
   "emp_1000_1500": 548.1,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 4023
    },
    {
@@ -3788,7 +3784,7 @@ window.HUBS = [
   "emp_1000_1500": 5059.5,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 13039
    },
    {
@@ -4107,7 +4103,7 @@ window.HUBS = [
   "emp_1000_1500": 28598.6,
   "demandByMode": [
    {
-    "mode": "רכבת פרברית",
+    "mode": "רכבת",
     "demand": 8652
    },
    {
@@ -4216,7 +4212,7 @@ window.HUBS = [
   "emp_1000_1500": 1779.93,
   "demandByMode": [
    {
-    "mode": "רכבת בינעירונית",
+    "mode": "רכבת",
     "demand": 40046
    },
    {

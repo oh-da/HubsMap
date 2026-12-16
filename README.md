@@ -157,11 +157,10 @@ and regenerate: the generator reads it automatically (or pass `--by-mode PATH`)
 and the drawer shows a bar of the split with the passengers and share of each
 mode. Without the file nothing changes and the drawer has no such section.
 
-A rail station served by several rail modes (high-speed, interurban, suburban)
-is one entry, `רכבת`, with all of its demand: the pipeline does not split a
-station's riders between rail services by line count. A station with a single
-rail mode keeps its name. To apply this to a file written by an earlier run,
-use `scripts/rebuild_demand_by_mode.py` of HubPrioritizing (no new run needed).
+All rail (high-speed, interurban, suburban) is one mode, `רכבת`: the pipeline
+does not split a station's riders between rail services by line count. To apply
+this to a file written by an earlier run, use `scripts/rebuild_demand_by_mode.py`
+of HubPrioritizing (no new run needed).
 
 Hubs are matched on `group`. A hub whose `TotalDemand` differs between the two
 files gets no split, and the generator prints a warning listing those groups:
