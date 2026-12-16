@@ -15,10 +15,10 @@ const CLS_MAP = Object.fromEntries(CLASSES.map(c=>[c.key,c]));
    that shows up in the data (e.g. a new "מחוז דרום" metro) is appended so it
    stays visible and filterable instead of being silently dropped. */
 const METRO_ORDER = ["תל אביב","חיפה","ירושלים","באר שבע","צפון"];
-const MODE_ORDER  = ['רק"ל','BRT','מטרו','רכבת פרברית','רכבת בינעירונית','רכבת מהירה','Cable Line','פוניקולר'];
+const MODE_ORDER  = ['רק"ל','BRT','מטרו','רכבת פרברית','רכבת בינעירונית','רכבת מהירה','רכבל','פוניקולר'];
 /* Display-only aliases for transport modes. The raw value (kept in the data and
    used for filtering) stays the same; only the label shown to the user changes. */
-const MODE_LABELS = { 'Cable Line':'רכבלית', 'פוניקולר':'כרמלית' };
+const MODE_LABELS = { 'רכבל':'רכבלית', 'Cable Line':'רכבלית', 'פוניקולר':'כרמלית' };  // 'Cable Line': older exports
 const modeLabel = m => MODE_LABELS[m] || m;
 function withExtras(order, values){
   const extra = [...new Set(values)].filter(v => v && !order.includes(v));
