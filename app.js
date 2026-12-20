@@ -306,7 +306,7 @@ function demandByModeHTML(h){
           <div class="split-row" title="${escA(minorTip)}">
             <i style="background:${SPLIT_OTHER}"></i>
             <span class="n">${SPLIT_MINOR_LABEL}</span>
-            <b>${fmt(minorSum)}</b>
+            <b></b>
             <span class="pct"></span>
           </div>`:''}
         </div>
