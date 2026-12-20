@@ -270,31 +270,45 @@ const detailEl=document.getElementById('detail');
 const SPLIT_COLORS = {'רק"ל':'#257de0','BRT':'#f47230','מטרו':'#00b894','רכבת פרברית':'#f2a600',
   'רכבת בינעירונית':'#ee7fac','רכבת מהירה':'#008a17','רכבל':'#6a4ce2','Cable Line':'#6a4ce2','רכבת':'#ec4647'};
 const SPLIT_OTHER = '#938B7D';
+const SPLIT_MINOR = 0.01, SPLIT_MINOR_LABEL = 'אחרים - פחות מ-1%';
 const splitColor = m => SPLIT_COLORS[m] || SPLIT_OTHER;
 const fmtPct = x => (x*100).toFixed(x>=0.1||x===0?0:1)+'%';
 function demandByModeHTML(h){
   const parts=(h.demandByMode||[]).filter(p=>p.mode);
   if(!parts.length) return '';
   const total=parts.reduce((s,p)=>s+(p.demand||0),0);
-  const rows=[...parts].sort((a,b)=>(b.demand||0)-(a.demand||0));
+  const sorted=[...parts].sort((a,b)=>(b.demand||0)-(a.demand||0));
   const tip=p=>`${modeLabel(p.mode)}: ${fmt(p.demand)} נוסעים (${total?fmtPct((p.demand||0)/total):'—'})`;
+  // Modes with 1% or less of the hub's demand are folded into one "others" line.
+  const isMinor=p=>total>0 && (p.demand||0)/total<=SPLIT_MINOR;
+  const rows=sorted.filter(p=>!isMinor(p));
+  const minor=sorted.filter(p=>isMinor(p) && p.demand>0);
+  const minorSum=minor.reduce((s,p)=>s+p.demand,0);
+  const minorTip=minor.map(tip).join(' · ');
   const segs=rows.filter(p=>p.demand>0).map(p=>
-    `<i style="flex:${p.demand} 1 0;background:${splitColor(p.mode)}" title="${escA(tip(p))}"></i>`).join('');
+    `<i style="flex:${p.demand} 1 0;background:${splitColor(p.mode)}" title="${escA(tip(p))}"></i>`).join('')
+    + (minor.length?`<i style="flex:${minorSum} 1 0;background:${SPLIT_OTHER}" title="${escA(minorTip)}"></i>`:'');
   const notes=[];
   if(total && h.demandShared>0) notes.push(`${fmtPct(h.demandShared/total)} מהביקוש בתחנות המשרתות כמה אמצעים וחולק ביניהם לפי מספר הקווים.`);
-  if(parts.some(p=>p.mode==='רכבת')) notes.push('רכבת: כל שירותי הרכבת יחד (מהירה, בינעירונית, פרברית); הביקוש לא מחולק ביניהם.');
+  if(rows.some(p=>p.mode==='רכבת')) notes.push('רכבת: כל שירותי הרכבת יחד (מהירה, בינעירונית, פרברית); הביקוש לא מחולק ביניהם.');
   if(h.demandOverride) notes.push('הביקוש עודכן ידנית באחת מתחנות המתח״ם; התיקון שויך לאמצעי של אותה תחנה.');
   return `
       <div class="dt-sec">
         <div class="h">ביקוש יומי לפי אמצעי</div>
-        <div class="split-bar" role="img" aria-label="${escA(rows.map(tip).join(' · '))}">${segs}</div>
+        <div class="split-bar" role="img" aria-label="${escA(rows.map(tip).concat(minor.length?[SPLIT_MINOR_LABEL]:[]).join(' · '))}">${segs}</div>
         <div class="split-rows">${rows.map(p=>`
           <div class="split-row" title="${escA(tip(p))}">
             <i style="background:${splitColor(p.mode)}"></i>
             <span class="n">${esc(modeLabel(p.mode))}</span>
             <b>${fmt(p.demand)}</b>
             <span class="pct">${total?fmtPct((p.demand||0)/total):'—'}</span>
-          </div>`).join('')}
+          </div>`).join('')}${minor.length?`
+          <div class="split-row" title="${escA(minorTip)}">
+            <i style="background:${SPLIT_OTHER}"></i>
+            <span class="n">${SPLIT_MINOR_LABEL}</span>
+            <b></b>
+            <span class="pct"></span>
+          </div>`:''}
         </div>
         ${notes.length?`<div class="split-note">${notes.map(esc).join(' ')}</div>`:''}
       </div>`;
