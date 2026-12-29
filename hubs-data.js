@@ -38,7 +38,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 28.0,
+    "Metro": 6.0,
+    "Suburban Rail": 3.3333,
+    "Interurban Rail": 3.3333,
+    "HighSpeed Rail": 3.3333
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 9.426528,
+    "terminal": 10.0,
+    "demand": 8.772273,
+    "popEmp": 7.388619
+   }
+  }
  },
  {
   "name": "מלחה, י-ם",
@@ -73,7 +89,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 14.0,
+    "Metro": 4.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 5.395117,
+    "terminal": 10.0,
+    "demand": 9.05278,
+    "popEmp": 2.829306
+   }
+  }
  },
  {
   "name": "תחנת רכבת סבידור מרכז",
@@ -112,7 +141,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 8.0,
+    "Metro": 4.0,
+    "Suburban Rail": 9.3333,
+    "Interurban Rail": 9.3333,
+    "HighSpeed Rail": 9.3333
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 10.0,
+    "terminal": 10.0,
+    "demand": 7.040028,
+    "popEmp": 8.527704
+   }
+  }
  },
  {
   "name": "מרכזית המפרץ",
@@ -155,7 +200,24 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Cable Line": 1.0,
+    "BRT": 10.0,
+    "LRT": 5.0,
+    "Suburban Rail": 4.0,
+    "Interurban Rail": 7.0,
+    "HighSpeed Rail": 7.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 7.995774,
+    "terminal": 10.0,
+    "demand": 5.526864,
+    "popEmp": 1.695157
+   }
+  }
  },
  {
   "name": "תחנת רכבת באר שבע מרכז",
@@ -190,7 +252,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Suburban Rail": 7.0,
+    "Interurban Rail": 7.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 6.883463,
+    "terminal": 10.0,
+    "demand": 4.705861,
+    "popEmp": 3.148351
+   }
+  }
  },
  {
   "name": "גבעת התחמושת, י-ם",
@@ -229,7 +305,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 4.5,
+    "Metro": 4.5
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 3.677026,
+    "terminal": 10.0,
+    "demand": 8.227451,
+    "popEmp": 2.754933
+   }
+  }
  },
  {
   "name": "שער דמשק, י-ם",
@@ -264,7 +354,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 5.5,
+    "Metro": 5.5
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 3.554661,
+    "terminal": 10.0,
+    "demand": 5.834878,
+    "popEmp": 5.083031
+   }
+  }
  },
  {
   "name": "תחנת רכבת בת גלים",
@@ -303,7 +406,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 6.0,
+    "Suburban Rail": 6.0,
+    "Interurban Rail": 6.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 8.801332,
+    "terminal": 7.0,
+    "demand": 5.024086,
+    "popEmp": 2.434506
+   }
+  }
  },
  {
   "name": "מרכזית חוף הכרמל",
@@ -342,7 +460,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 5.2,
+    "LRT": 5.2,
+    "Suburban Rail": 5.2,
+    "Interurban Rail": 5.2,
+    "HighSpeed Rail": 5.2
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 5.739922,
+    "terminal": 10.0,
+    "demand": 4.162848,
+    "popEmp": 2.125847
+   }
+  }
  },
  {
   "name": "הר חוצבים/הארזים, י-ם",
@@ -377,7 +511,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 1.439512,
+    "terminal": 10.0,
+    "demand": 7.283464,
+    "popEmp": 2.997919
+   }
+  }
  },
  {
   "name": "צומת השרון",
@@ -412,7 +559,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 37030,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 10.0,
+    "demand": 10.0,
+    "popEmp": 3.068581
+   }
+  }
  },
  {
   "name": "רייך/לנטוס, נתניה",
@@ -447,7 +607,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 11865,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 5.5,
+    "terminal": 4.0,
+    "demand": 6.975081,
+    "popEmp": 7.100532
+   }
+  }
  },
  {
   "name": "מרכזית הקריות",
@@ -482,7 +655,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 12.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 3.175824,
+    "terminal": 10.0,
+    "demand": 5.641967,
+    "popEmp": 2.923759
+   }
+  }
  },
  {
   "name": "תחנת רכבת ירושלים-מרכז",
@@ -521,7 +707,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 11.5,
+    "Metro": 4.0,
+    "Suburban Rail": 3.5,
+    "Interurban Rail": 3.5,
+    "HighSpeed Rail": 3.5
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 5.69896,
+    "terminal": 1.0,
+    "demand": 4.743591,
+    "popEmp": 6.599784
+   }
+  }
  },
  {
   "name": "חיפה מזרח",
@@ -560,7 +762,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 10.0,
+    "LRT": 4.0,
+    "Suburban Rail": 7.0,
+    "Interurban Rail": 7.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 10.0,
+    "terminal": 1.0,
+    "demand": 3.260224,
+    "popEmp": 3.518341
+   }
+  }
  },
  {
   "name": "תחנת רכבת השלום",
@@ -595,7 +812,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Metro": 6.0,
+    "Suburban Rail": 11.0,
+    "Interurban Rail": 11.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 5.63459,
+    "terminal": 1.0,
+    "demand": 10.0,
+    "popEmp": 10.0
+   }
+  }
  },
  {
   "name": "ליבר/לנטוס, נתניה",
@@ -630,7 +861,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4014,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 7.0,
+    "demand": 4.094381,
+    "popEmp": 9.86163
+   }
+  }
  },
  {
   "name": "גלילות דרום",
@@ -665,7 +909,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Metro": 6.0,
+    "Suburban Rail": 9.3333,
+    "Interurban Rail": 9.3333,
+    "HighSpeed Rail": 9.3333
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 8.174252,
+    "terminal": 10.0,
+    "demand": 6.273201,
+    "popEmp": 1.981115
+   }
+  }
  },
  {
   "name": "קלאוזנר/לנטוס, נתניה",
@@ -700,7 +959,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3396,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 7.0,
+    "demand": 3.649968,
+    "popEmp": 10.0
+   }
+  }
  },
  {
   "name": "תחנת רכבת באר שבע צפון-האוניברסיטה",
@@ -735,7 +1007,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Suburban Rail": 4.6667,
+    "Interurban Rail": 4.6667,
+    "HighSpeed Rail": 4.6667
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 3.838101,
+    "terminal": 7.0,
+    "demand": 3.310133,
+    "popEmp": 2.683034
+   }
+  }
  },
  {
   "name": "קרית הממשלה, חיפה",
@@ -770,7 +1057,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Funicular": 1.0,
+    "BRT": 10.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 2.577473,
+    "terminal": 7.0,
+    "demand": 2.743281,
+    "popEmp": 4.162614
+   }
+  }
  },
  {
   "name": "כיכר האחדות, נתניה",
@@ -805,7 +1105,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 11035,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 5.5,
+    "terminal": 1.0,
+    "demand": 6.782191,
+    "popEmp": 7.150451
+   }
+  }
  },
  {
   "name": "מחנה יהודה, י-ם",
@@ -840,7 +1153,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 4.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 2.648169,
+    "terminal": 1.0,
+    "demand": 5.503812,
+    "popEmp": 6.661424
+   }
+  }
  },
  {
   "name": "תחנת רכבת צומת חולון",
@@ -879,7 +1205,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 6.0,
+    "Metro": 4.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 4.90566,
+    "terminal": 10.0,
+    "demand": 7.748647,
+    "popEmp": 2.113245
+   }
+  }
  },
  {
   "name": "גבעת שאול, י-ם",
@@ -914,7 +1254,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 4.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 2.648169,
+    "terminal": 1.0,
+    "demand": 7.254757,
+    "popEmp": 4.6581
+   }
+  }
  },
  {
   "name": "השוק הסיטונאי, תל אביב",
@@ -949,7 +1302,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 12.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 4.186459,
+    "terminal": 1.0,
+    "demand": 9.255134,
+    "popEmp": 10.0
+   }
+  }
  },
  {
   "name": "תחנת רכבת עכו",
@@ -980,7 +1346,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Interurban Rail": 3.0,
+    "HighSpeed Rail": 3.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.703108,
+    "terminal": 10.0,
+    "demand": 3.53702,
+    "popEmp": 1.797694
+   }
+  }
  },
  {
   "name": "תחנת רכבת ת\"א האוניברסיטה",
@@ -1015,7 +1394,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Suburban Rail": 11.0,
+    "Interurban Rail": 11.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 10.0,
+    "terminal": 7.0,
+    "demand": 4.779102,
+    "popEmp": 2.103519
+   }
+  }
  },
  {
   "name": "תחנה מרכזית חדשה, ראשון לציון",
@@ -1050,7 +1443,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "LRT": 5.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.523077,
+    "terminal": 10.0,
+    "demand": 6.71502,
+    "popEmp": 4.423002
+   }
+  }
  },
  {
   "name": "תחנת רכבת ירושלים-החאן",
@@ -1089,7 +1495,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Cable Line": 3.0,
+    "LRT": 3.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 1.746099,
+    "terminal": 7.0,
+    "demand": 3.078087,
+    "popEmp": 2.58035
+   }
+  }
  },
  {
   "name": "המושבה הגרמנית, י-ם",
@@ -1124,7 +1545,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 8.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 3.08768,
+    "terminal": 1.0,
+    "demand": 6.687004,
+    "popEmp": 2.762419
+   }
+  }
  },
  {
   "name": "איקאה, נתניה",
@@ -1159,7 +1593,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 2250,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 3.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 10.0,
+    "terminal": 1.0,
+    "demand": 2.555455,
+    "popEmp": 4.459643
+   }
+  }
  },
  {
   "name": "תחנת רכבת תל אביב ההגנה",
@@ -1198,7 +1645,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 6.0,
+    "Metro": 4.0,
+    "Suburban Rail": 11.0,
+    "Interurban Rail": 11.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 6.842978,
+    "terminal": 7.0,
+    "demand": 4.217244,
+    "popEmp": 4.344631
+   }
+  }
  },
  {
   "name": "מרכז דן, בני ברק",
@@ -1233,7 +1695,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 6.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.35989,
+    "terminal": 1.0,
+    "demand": 8.829767,
+    "popEmp": 10.0
+   }
+  }
  },
  {
   "name": "גיבורי ישראל/התרופה, נתניה",
@@ -1268,7 +1743,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3466,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 7.0,
+    "demand": 3.704159,
+    "popEmp": 5.673071
+   }
+  }
  },
  {
   "name": "מחלף גילעם",
@@ -1303,7 +1791,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 6.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.577473,
+    "terminal": 7.0,
+    "demand": 4.774345,
+    "popEmp": 1.430233
+   }
+  }
  },
  {
   "name": "חוצות המפרץ",
@@ -1338,7 +1839,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 8.0,
+    "LRT": 8.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 4.209341,
+    "terminal": 1.0,
+    "demand": 6.510232,
+    "popEmp": 1.0
+   }
+  }
  },
  {
   "name": "תחנת רכבת נהריה",
@@ -1369,7 +1883,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Interurban Rail": 2.0,
+    "HighSpeed Rail": 2.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 1.879023,
+    "terminal": 7.0,
+    "demand": 4.377594,
+    "popEmp": 2.430193
+   }
+  }
  },
  {
   "name": "ת.מ אשקלון",
@@ -1404,7 +1931,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 7.0,
+    "demand": 6.911004,
+    "popEmp": 3.413797
+   }
+  }
  },
  {
   "name": "כיכר דניה, י-ם",
@@ -1439,7 +1979,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 4.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 2.648169,
+    "terminal": 1.0,
+    "demand": 5.293138,
+    "popEmp": 3.29385
+   }
+  }
  },
  {
   "name": "תחנת רכבת קרית גת",
@@ -1474,7 +2027,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "Suburban Rail": 4.0,
+    "Interurban Rail": 4.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 4.785794,
+    "terminal": 7.0,
+    "demand": 4.433372,
+    "popEmp": 1.979877
+   }
+  }
  },
  {
   "name": "קרית מנחם, י-ם",
@@ -1509,7 +2076,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 5.0,
+    "Metro": 5.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 3.252497,
+    "terminal": 1.0,
+    "demand": 6.461829,
+    "popEmp": 1.460639
+   }
+  }
  },
  {
   "name": "צומת בילו/בית חולים קפלן",
@@ -1548,7 +2128,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0,
+    "Metro": 1.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.129856,
+    "terminal": 10.0,
+    "demand": 7.84237,
+    "popEmp": 2.030896
+   }
+  }
  },
  {
   "name": "נאות אשקלון",
@@ -1583,7 +2177,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "LRT": 6.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 2.795055,
+    "terminal": 1.0,
+    "demand": 10.0,
+    "popEmp": 4.13606
+   }
+  }
  },
  {
   "name": "תחנת רכבת להבים-רהט",
@@ -1618,7 +2225,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Interurban Rail": 4.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.867925,
+    "terminal": 7.0,
+    "demand": 3.792931,
+    "popEmp": 1.281371
+   }
+  }
  },
  {
   "name": "צומת אבליים",
@@ -1653,7 +2273,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 4.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.686264,
+    "terminal": 7.0,
+    "demand": 3.346728,
+    "popEmp": 1.716922
+   }
+  }
  },
  {
   "name": "בן צבי/גיתית, תל אביב",
@@ -1688,7 +2321,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.5,
+    "LRT": 3.5
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.006319,
+    "terminal": 10.0,
+    "demand": 5.376978,
+    "popEmp": 3.358823
+   }
+  }
  },
  {
   "name": "ויצמן/טשרניחובסקי, כפר סבא",
@@ -1727,7 +2373,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 135964,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.3333,
+    "LRT": 3.3333,
+    "Metro": 1.3333
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.028857,
+    "terminal": 7.0,
+    "demand": 8.225844,
+    "popEmp": 3.407857
+   }
+  }
  },
  {
   "name": "לבון/בן גוריון, נתניה",
@@ -1762,7 +2422,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 5122,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.742008,
+    "popEmp": 8.995844
+   }
+  }
  },
  {
   "name": "ואדי ג'וז, י-ם",
@@ -1797,7 +2470,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 3.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 1.714206,
+    "terminal": 1.0,
+    "demand": 4.684665,
+    "popEmp": 3.885701
+   }
+  }
  },
  {
   "name": "התדהר/התעשייה, רעננה",
@@ -1836,7 +2522,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 119153,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 7.0,
+    "demand": 8.126815,
+    "popEmp": 2.934104
+   }
+  }
  },
  {
   "name": "יקותיאל אדם/פסגת זאב, י-ם",
@@ -1871,7 +2570,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 1.988901,
+    "terminal": 1.0,
+    "demand": 5.901058,
+    "popEmp": 1.957698
+   }
+  }
  },
  {
   "name": "בית אדר, נתניה",
@@ -1906,7 +2618,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 5159,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 4.0,
+    "demand": 4.76146,
+    "popEmp": 5.395779
+   }
+  }
  },
  {
   "name": "המלך ג'ורג'/אלנבי, תל אביב",
@@ -1941,7 +2666,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 3.5,
+    "Metro": 3.5
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.346004,
+    "terminal": 1.0,
+    "demand": 8.567898,
+    "popEmp": 7.711377
+   }
+  }
  },
  {
   "name": "תחנת רכבת קרית אריה",
@@ -1980,7 +2718,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 93190,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 2.0,
+    "Suburban Rail": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.867925,
+    "terminal": 7.0,
+    "demand": 7.991853,
+    "popEmp": 1.769352
+   }
+  }
  },
  {
   "name": "תחנת רכבת קרית מוצקין",
@@ -2011,7 +2763,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Interurban Rail": 5.0,
+    "HighSpeed Rail": 5.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 4.351276,
+    "terminal": 1.0,
+    "demand": 5.18137,
+    "popEmp": 2.446693
+   }
+  }
  },
  {
   "name": "תלפיות/ארנונה, י-ם",
@@ -2046,7 +2811,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 5.110039,
+    "popEmp": 2.414326
+   }
+  }
  },
  {
   "name": "בית חנינה, י-ם",
@@ -2081,7 +2859,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 7.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 10.0,
+    "service": 2.812986,
+    "terminal": 1.0,
+    "demand": 4.177566,
+    "popEmp": 1.926863
+   }
+  }
  },
  {
   "name": "העצמאות/העלייה, כפר יונה",
@@ -2116,7 +2907,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 13907,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 7.397071,
+    "popEmp": 4.909366
+   }
+  }
  },
  {
   "name": "תחנת רכבת חולון-וולפסון",
@@ -2151,7 +2955,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Metro": 3.0,
+    "Suburban Rail": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.208657,
+    "terminal": 7.0,
+    "demand": 6.873749,
+    "popEmp": 2.713465
+   }
+  }
  },
  {
   "name": "תחנת רכבת קיסריה-פרדס חנה",
@@ -2186,7 +3003,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.988901,
+    "terminal": 7.0,
+    "demand": 5.602028,
+    "popEmp": 1.092534
+   }
+  }
  },
  {
   "name": "תחנת רכבת רחובות",
@@ -2229,7 +3059,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 13.0,
+    "Metro": 2.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 5.084525,
+    "terminal": 7.0,
+    "demand": 3.38984,
+    "popEmp": 3.053994
+   }
+  }
  },
  {
   "name": "תחנת רכבת אחיהוד",
@@ -2264,7 +3110,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 1.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.867925,
+    "terminal": 7.0,
+    "demand": 1.545782,
+    "popEmp": 1.021359
+   }
+  }
  },
  {
   "name": "תחנת רכבת עפולה",
@@ -2299,7 +3159,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.5,
+    "Suburban Rail": 2.5
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.604329,
+    "terminal": 10.0,
+    "demand": 2.260494,
+    "popEmp": 1.403362
+   }
+  }
  },
  {
   "name": "צומת טייבה",
@@ -2334,7 +3207,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4286,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.26885,
+    "popEmp": 7.336835
+   }
+  }
  },
  {
   "name": "רוטשילד/ז'בוטינסקי, ראשון לציון",
@@ -2373,7 +3259,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 7.0,
+    "LRT": 7.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 4.72586,
+    "terminal": 1.0,
+    "demand": 9.013126,
+    "popEmp": 3.255117
+   }
+  }
  },
  {
   "name": "תחנת רכבת אשדוד-עד הלום",
@@ -2408,7 +3308,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Suburban Rail": 5.0,
+    "Interurban Rail": 5.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 5.325194,
+    "terminal": 7.0,
+    "demand": 3.779006,
+    "popEmp": 1.653486
+   }
+  }
  },
  {
   "name": "תחנת רכבת הראשונים",
@@ -2447,7 +3361,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "Metro": 2.0,
+    "Suburban Rail": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.107658,
+    "terminal": 7.0,
+    "demand": 5.803834,
+    "popEmp": 1.662777
+   }
+  }
  },
  {
   "name": "תחנת רכבת בת ים-יוספטל",
@@ -2482,7 +3410,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "Metro": 6.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.527192,
+    "terminal": 1.0,
+    "demand": 9.542401,
+    "popEmp": 2.943907
+   }
+  }
  },
  {
   "name": "בן גוריון/כביש 57, כפר יונה",
@@ -2517,7 +3458,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 9171,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 6.290396,
+    "popEmp": 4.077451
+   }
+  }
  },
  {
   "name": "תחנת רכבת חדרה-מערב",
@@ -2552,7 +3506,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.0,
+    "terminal": 7.0,
+    "demand": 4.818515,
+    "popEmp": 1.084899
+   }
+  }
  },
  {
   "name": "תחנת רכבת יבנה-מערב",
@@ -2587,7 +3555,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 5.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.958242,
+    "terminal": 10.0,
+    "demand": 2.599343,
+    "popEmp": 1.134128
+   }
+  }
  },
  {
   "name": "תחנת רכבת הרצליה",
@@ -2626,7 +3607,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 8.0,
+    "Suburban Rail": 11.0,
+    "Interurban Rail": 11.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 6.614759,
+    "terminal": 7.0,
+    "demand": 1.177523,
+    "popEmp": 1.69862
+   }
+  }
  },
  {
   "name": "צומת גנות הדר",
@@ -2661,7 +3657,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 15691,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 7.717765,
+    "popEmp": 2.183655
+   }
+  }
  },
  {
   "name": "תחנת רכבת לוד-גני אביב",
@@ -2700,7 +3709,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 5056,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 1.0,
+    "Interurban Rail": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.90899,
+    "terminal": 10.0,
+    "demand": 3.013396,
+    "popEmp": 1.503128
+   }
+  }
  },
  {
   "name": "בגין/רבין, אשקלון",
@@ -2735,7 +3758,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 6.704515,
+    "popEmp": 4.377254
+   }
+  }
  },
  {
   "name": "אורט הרמלין, נתניה",
@@ -2770,7 +3806,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3236,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 3.521574,
+    "popEmp": 6.277004
+   }
+  }
  },
  {
   "name": "שיח מסעוד, טייבה",
@@ -2805,7 +3854,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3694,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 3.873513,
+    "popEmp": 5.840201
+   }
+  }
  },
  {
   "name": "מגדל המים, טירה",
@@ -2840,7 +3902,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4422,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.351516,
+    "popEmp": 5.318936
+   }
+  }
  },
  {
   "name": "צומת בית ברל",
@@ -2875,7 +3950,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 14080,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 7.430002,
+    "popEmp": 2.064469
+   }
+  }
  },
  {
   "name": "תחנת רכבת נתניה",
@@ -2910,7 +3998,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": true
+  "demandOverride": true,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Suburban Rail": 7.0,
+    "Interurban Rail": 7.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.895969,
+    "terminal": 7.0,
+    "demand": 3.896668,
+    "popEmp": 2.222532
+   }
+  }
  },
  {
   "name": "גיסין/משה דיין, פתח תקווה",
@@ -2949,7 +4051,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 89742,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.508324,
+    "terminal": 1.0,
+    "demand": 8.531705,
+    "popEmp": 3.919425
+   }
+  }
  },
  {
   "name": "רוטשילד/רמז, ראשון לציון",
@@ -2984,7 +4100,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 8.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.774176,
+    "terminal": 1.0,
+    "demand": 5.869453,
+    "popEmp": 5.315657
+   }
+  }
  },
  {
   "name": "תחנת רכבת בית יהושוע",
@@ -3019,7 +4148,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": true
+  "demandOverride": true,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.648169,
+    "terminal": 7.0,
+    "demand": 4.674429,
+    "popEmp": 1.125524
+   }
+  }
  },
  {
   "name": "תחנת רכבת משה דיין",
@@ -3054,7 +4196,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": true
+  "demandOverride": true,
+  "scoring": {
+   "lines": {
+    "LRT": 11.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 4.571032,
+    "terminal": 1.0,
+    "demand": 6.734593,
+    "popEmp": 3.009992
+   }
+  }
  },
  {
   "name": "אבא אבן/נעמי שמר, הרצליה",
@@ -3093,7 +4248,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 3.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.328524,
+    "terminal": 1.0,
+    "demand": 8.691907,
+    "popEmp": 3.222716
+   }
+  }
  },
  {
   "name": "תע\"ש השרון - מזרח",
@@ -3128,7 +4297,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 8636,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 10.0,
+    "demand": 2.034422,
+    "popEmp": 1.780365
+   }
+  }
  },
  {
   "name": "כיכר יפה נוף, פתח תקווה",
@@ -3163,7 +4345,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 148204,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 1.5,
+    "Metro": 3.5
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.796615,
+    "terminal": 1.0,
+    "demand": 10.0,
+    "popEmp": 2.208563
+   }
+  }
  },
  {
   "name": "כיכר המוסכים, נצרת",
@@ -3198,7 +4393,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 14.5,
+    "LRT": 2.5
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 4.127747,
+    "terminal": 1.0,
+    "demand": 3.650336,
+    "popEmp": 3.211451
+   }
+  }
  },
  {
   "name": "פנקס/המסגר, נתניה",
@@ -3233,7 +4441,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4073,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.13319,
+    "popEmp": 4.3448
+   }
+  }
  },
  {
   "name": "בן גוריון/דוד רמז, אשקלון",
@@ -3268,7 +4489,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 5.790049,
+    "popEmp": 3.82443
+   }
+  }
  },
  {
   "name": "ניסנבאום/יוספטל, בת ים",
@@ -3303,7 +4537,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.988901,
+    "terminal": 1.0,
+    "demand": 8.645702,
+    "popEmp": 3.19893
+   }
+  }
  },
  {
   "name": "אהוד מנור/שוש עטרי, נתניה",
@@ -3338,7 +4585,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3484,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 3.717942,
+    "popEmp": 4.586702
+   }
+  }
  },
  {
   "name": "יצחק רבין/מנחם בגין, קרית אתא",
@@ -3373,7 +4633,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 4.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 1.815934,
+    "terminal": 1.0,
+    "demand": 3.395569,
+    "popEmp": 2.227827
+   }
+  }
  },
  {
   "name": "מועצה מקומית קלנסוואה",
@@ -3408,7 +4681,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 5042,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.700465,
+    "popEmp": 3.245671
+   }
+  }
  },
  {
   "name": "חיים הרצוג, ראשל\"צ",
@@ -3443,7 +4729,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4623,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.380769,
+    "terminal": 7.0,
+    "demand": 3.42316,
+    "popEmp": 2.662731
+   }
+  }
  },
  {
   "name": "תחנת רכבת יבנה-מזרח",
@@ -3478,7 +4777,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 3.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.467259,
+    "terminal": 7.0,
+    "demand": 2.279652,
+    "popEmp": 1.449477
+   }
+  }
  },
  {
   "name": "בגין/הבוצרים, אשקלון",
@@ -3513,7 +4826,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 5.68529,
+    "popEmp": 3.220736
+   }
+  }
  },
  {
   "name": "השבעה/המלאכה, אזור",
@@ -3548,7 +4874,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 7.0,
+    "demand": 3.276108,
+    "popEmp": 2.557685
+   }
+  }
  },
  {
   "name": "בגין/אקסודוס",
@@ -3583,7 +4922,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 4.967325,
+    "popEmp": 3.797701
+   }
+  }
  },
  {
   "name": "הארד/ולנברג, תל אביב",
@@ -3618,7 +4970,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 7.573697,
+    "popEmp": 3.998046
+   }
+  }
  },
  {
   "name": "מחלף קרית אתא דרום",
@@ -3653,7 +5018,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 6.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.35989,
+    "terminal": 1.0,
+    "demand": 3.121241,
+    "popEmp": 1.433873
+   }
+  }
  },
  {
   "name": "תחנת רכבת כפר ברוך",
@@ -3688,7 +5066,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.769145,
+    "terminal": 7.0,
+    "demand": 1.0,
+    "popEmp": 1.0
+   }
+  }
  },
  {
   "name": "תחנת רכבת אלעד",
@@ -3723,7 +5114,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Suburban Rail": 3.0,
+    "Interurban Rail": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.081868,
+    "terminal": 7.0,
+    "demand": 2.579483,
+    "popEmp": 1.018543
+   }
+  }
  },
  {
   "name": "פנקס/האורג, נתניה",
@@ -3758,7 +5163,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 2179,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 2.471075,
+    "popEmp": 4.642615
+   }
+  }
  },
  {
   "name": "תחנת רכבת רמלה-דרום",
@@ -3793,7 +5211,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.098779,
+    "terminal": 7.0,
+    "demand": 3.091871,
+    "popEmp": 1.378035
+   }
+  }
  },
  {
   "name": "בן גוריון/נח\"ל, אשקלון",
@@ -3828,7 +5259,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 5.054952,
+    "popEmp": 3.185091
+   }
+  }
  },
  {
   "name": "המלאכה/הרוקמים, חולון",
@@ -3867,7 +5311,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.028857,
+    "terminal": 1.0,
+    "demand": 7.826234,
+    "popEmp": 2.557263
+   }
+  }
  },
  {
   "name": "אצטדיון קרית אתא",
@@ -3902,7 +5360,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 4.0
+   },
+   "norms": {
+    "location": 7.0,
+    "service": 2.686264,
+    "terminal": 1.0,
+    "demand": 1.0,
+    "popEmp": 2.68963
+   }
+  }
  },
  {
   "name": "בית חולים בילינסון",
@@ -3937,7 +5408,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 66308,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 6.592934,
+    "popEmp": 4.168361
+   }
+  }
  },
  {
   "name": "בן גוריון/התעשייה, אשקלון",
@@ -3972,7 +5456,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 5.393159,
+    "popEmp": 2.436311
+   }
+  }
  },
  {
   "name": "בן יהודה/טשרניחובסקי, כפר סבא",
@@ -4007,7 +5504,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 12009,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.217582,
+    "terminal": 1.0,
+    "demand": 6.150065,
+    "popEmp": 4.710035
+   }
+  }
  },
  {
   "name": "אהוד מנור/בגין, חולון",
@@ -4042,7 +5552,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.648169,
+    "terminal": 1.0,
+    "demand": 6.4726,
+    "popEmp": 2.595647
+   }
+  }
  },
  {
   "name": "השומר/ירושלים, ראשון לציון",
@@ -4077,7 +5600,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.761538,
+    "terminal": 1.0,
+    "demand": 4.021173,
+    "popEmp": 5.859451
+   }
+  }
  },
  {
   "name": "תחנת רכבת רעננה דרום",
@@ -4116,7 +5652,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 3.0,
+    "Suburban Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.807991,
+    "terminal": 1.0,
+    "demand": 6.163394,
+    "popEmp": 2.641363
+   }
+  }
  },
  {
   "name": "צומת טירה",
@@ -4151,7 +5701,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 4005,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 4.088375,
+    "popEmp": 2.006439
+   }
+  }
  },
  {
   "name": "כביש 57/דרך דגניה, נתניה",
@@ -4186,7 +5749,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 31779,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "LRT": 6.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.795055,
+    "terminal": 1.0,
+    "demand": 6.993822,
+    "popEmp": 1.656527
+   }
+  }
  },
  {
   "name": "ברקאי/חריש",
@@ -4221,7 +5797,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Interurban Rail": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 5.859349,
+    "popEmp": 1.064621
+   }
+  }
  },
  {
   "name": "תחנת רכבת רמלה",
@@ -4264,7 +5853,23 @@ window.HUBS = [
    }
   ],
   "demandShared": 45129,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.8,
+    "LRT": 2.8,
+    "Metro": 2.8,
+    "Suburban Rail": 2.8,
+    "Interurban Rail": 2.8
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.561248,
+    "terminal": 7.0,
+    "demand": 1.0,
+    "popEmp": 1.650388
+   }
+  }
  },
  {
   "name": "HIT חולון",
@@ -4299,7 +5904,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.988901,
+    "terminal": 1.0,
+    "demand": 6.102993,
+    "popEmp": 3.025785
+   }
+  }
  },
  {
   "name": "תחנת רכבת טייבה",
@@ -4334,7 +5952,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 2929,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 3.257002,
+    "popEmp": 2.253297
+   }
+  }
  },
  {
   "name": "קלאוזנר/ירושלים, ראשון לציון",
@@ -4369,7 +6000,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.761538,
+    "terminal": 1.0,
+    "demand": 5.071106,
+    "popEmp": 4.132338
+   }
+  }
  },
  {
   "name": "שדרות ירושלים/הרמ\"א, רמלה",
@@ -4408,7 +6052,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 22479,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 10.6667,
+    "LRT": 2.6667,
+    "Metro": 2.6667
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 4.54606,
+    "terminal": 1.0,
+    "demand": 4.213012,
+    "popEmp": 2.022685
+   }
+  }
  },
  {
   "name": "אבא הלל סילבר/מבצע יונתן",
@@ -4447,7 +6105,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 29314,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 6.0,
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.987791,
+    "terminal": 1.0,
+    "demand": 4.794866,
+    "popEmp": 2.810616
+   }
+  }
  },
  {
   "name": "בכור שטרית/רוקח, תל אביב",
@@ -4482,7 +6154,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.543956,
+    "terminal": 1.0,
+    "demand": 6.652249,
+    "popEmp": 2.308342
+   }
+  }
  },
  {
   "name": "לוי אשכול/וולך, קרית אונו",
@@ -4517,7 +6202,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 55506,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 6.195257,
+    "popEmp": 2.730272
+   }
+  }
  },
  {
   "name": "הרצל/רוטרי, רחובות",
@@ -4552,7 +6250,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 1.0,
+    "demand": 5.604845,
+    "popEmp": 2.766938
+   }
+  }
  },
  {
   "name": "הגביש/טרומן, נתניה",
@@ -4587,7 +6298,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 19938,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 6.130402,
+    "popEmp": 2.623904
+   }
+  }
  },
  {
   "name": "מגדיאל/רמתיים, הוד השרון",
@@ -4622,7 +6346,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 55885,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 6.210459,
+    "popEmp": 2.275685
+   }
+  }
  },
  {
   "name": "צומת צור נתן",
@@ -4657,7 +6394,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 1617,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 1.677364,
+    "popEmp": 2.735996
+   }
+  }
  },
  {
   "name": "קניון לוד",
@@ -4696,7 +6446,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 41727,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.028857,
+    "terminal": 1.0,
+    "demand": 5.557118,
+    "popEmp": 2.263115
+   }
+  }
  },
  {
   "name": "תל השומר, אונקולוגיה",
@@ -4731,7 +6495,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 43262,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 5.63793,
+    "popEmp": 2.76406
+   }
+  }
  },
  {
   "name": "צומת בארותיים",
@@ -4766,7 +6543,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 2773,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 3.111335,
+    "popEmp": 1.100401
+   }
+  }
  },
  {
   "name": "היוצרים/דרך ארץ, אשקלון",
@@ -4801,7 +6591,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 4.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 2.000133,
+    "popEmp": 3.364406
+   }
+  }
  },
  {
   "name": "בן גוריון/סוקולוב, הרצליה",
@@ -4836,7 +6639,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 5.781008,
+    "popEmp": 2.437683
+   }
+  }
  },
  {
   "name": "צומת נווה סביון",
@@ -4871,7 +6687,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 44050,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 5.678272,
+    "popEmp": 2.376397
+   }
+  }
  },
  {
   "name": "הנוריות, ראשון לציון",
@@ -4906,7 +6735,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 7.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.849451,
+    "terminal": 1.0,
+    "demand": 3.507427,
+    "popEmp": 3.110006
+   }
+  }
  },
  {
   "name": "צומת תנובות",
@@ -4941,7 +6783,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 2410,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 2.738242,
+    "popEmp": 1.0
+   }
+  }
  },
  {
   "name": "אסף הרופא",
@@ -4980,7 +6835,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 18071,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 5.5,
+    "LRT": 1.5,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.718091,
+    "terminal": 1.0,
+    "demand": 4.678341,
+    "popEmp": 1.794488
+   }
+  }
  },
  {
   "name": "צומת סירקין",
@@ -5015,7 +6884,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.109878,
+    "terminal": 1.0,
+    "demand": 5.791891,
+    "popEmp": 2.224897
+   }
+  }
  },
  {
   "name": "כביש 57/פנקס, נתניה",
@@ -5050,7 +6932,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 18579,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 5.999661,
+    "popEmp": 1.762324
+   }
+  }
  },
  {
   "name": "באר יעקב/4313",
@@ -5085,7 +6980,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 25620,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 1.0,
+    "demand": 4.472408,
+    "popEmp": 1.889128
+   }
+  }
  },
  {
   "name": "צומת רמת הכובש",
@@ -5120,7 +7028,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 1253,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 5.5,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 1.0,
+    "popEmp": 1.464071
+   }
+  }
  },
  {
   "name": "המחתרות, הוד השרון",
@@ -5155,7 +7076,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 26910,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 4.576179,
+    "popEmp": 1.981097
+   }
+  }
  },
  {
   "name": "נמל התעופה בן גוריון",
@@ -5190,7 +7124,22 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Suburban Rail": 4.0,
+    "Interurban Rail": 4.0,
+    "HighSpeed Rail": 4.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 2.925228,
+    "terminal": 1.0,
+    "demand": 3.974017,
+    "popEmp": 1.0
+   }
+  }
  },
  {
   "name": "קרית חינוך יצחק נבון, ראשון לציון",
@@ -5225,7 +7174,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "LRT": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.761538,
+    "terminal": 1.0,
+    "demand": 2.500746,
+    "popEmp": 3.524791
+   }
+  }
  },
  {
   "name": "ז'בוטינסקי, נווה דורון",
@@ -5260,7 +7222,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 3428,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.815934,
+    "terminal": 1.0,
+    "demand": 2.892179,
+    "popEmp": 3.073216
+   }
+  }
  },
  {
   "name": "ירקונה/רמתיים, הוד השרון",
@@ -5299,7 +7274,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 21543,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.6667,
+    "LRT": 1.6667,
+    "Metro": 1.6667
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.72919,
+    "terminal": 1.0,
+    "demand": 4.078667,
+    "popEmp": 1.86936
+   }
+  }
  },
  {
   "name": "קניותר, נס ציונה",
@@ -5334,7 +7323,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 4.451592,
+    "popEmp": 1.724084
+   }
+  }
  },
  {
   "name": "המחקר, לוד",
@@ -5369,7 +7371,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 12439,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 3.0,
+    "Metro": 3.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.879023,
+    "terminal": 1.0,
+    "demand": 2.884708,
+    "popEmp": 2.594682
+   }
+  }
  },
  {
   "name": "אבא הלל סילבר/נדא, לוד",
@@ -5408,7 +7423,21 @@ window.HUBS = [
    }
   ],
   "demandShared": 5737,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 8.0,
+    "LRT": 1.5,
+    "Metro": 1.5
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 3.137625,
+    "terminal": 1.0,
+    "demand": 1.416323,
+    "popEmp": 2.597325
+   }
+  }
  },
  {
   "name": "צריפין - מרכז",
@@ -5443,7 +7472,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 14152,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 1.0,
+    "demand": 3.164334,
+    "popEmp": 2.159142
+   }
+  }
  },
  {
   "name": "המכבים/כיכר כ\"ט בנובמבר, ראשל\"צ",
@@ -5478,7 +7520,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 15925,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 1.0,
+    "demand": 3.535657,
+    "popEmp": 1.788471
+   }
+  }
  },
  {
   "name": "משה שרת/קרייתי, רמלה",
@@ -5513,7 +7568,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 18725,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 3.76513,
+    "popEmp": 1.918855
+   }
+  }
  },
  {
   "name": "צומת אושיות, רחובות",
@@ -5548,7 +7616,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 3.804137,
+    "popEmp": 1.858136
+   }
+  }
  },
  {
   "name": "מרגולין/ויצמן, נס ציונה",
@@ -5583,7 +7664,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 4.075234,
+    "popEmp": 1.542462
+   }
+  }
  },
  {
   "name": "תע\"ש השרון - מערב",
@@ -5618,7 +7712,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 13737,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 3.072359,
+    "popEmp": 2.532329
+   }
+  }
  },
  {
   "name": "שלמה המלך/נחל גמלא, קרית אונו",
@@ -5653,7 +7760,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 11866,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "LRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.439512,
+    "terminal": 1.0,
+    "demand": 2.744983,
+    "popEmp": 2.407283
+   }
+  }
  },
  {
   "name": "מחלף השבעה",
@@ -5688,7 +7808,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.271978,
+    "terminal": 1.0,
+    "demand": 2.768968,
+    "popEmp": 2.028552
+   }
+  }
  },
  {
   "name": "וייצמן/בר אילן, רמלה",
@@ -5723,7 +7856,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 8609,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 4.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.769145,
+    "terminal": 1.0,
+    "demand": 2.038433,
+    "popEmp": 1.810899
+   }
+  }
  },
  {
   "name": "מכון וולקני/המכבים, ראשון לציון",
@@ -5758,7 +7904,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "LRT": 1.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 2.240252,
+    "popEmp": 2.273436
+   }
+  }
  },
  {
   "name": "תיכון הדרים, הוד השרון",
@@ -5793,7 +7952,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 8184,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 1.914291,
+    "popEmp": 1.876715
+   }
+  }
  },
  {
   "name": "גינדי/יוסף בורג, ראשל\"צ",
@@ -5828,7 +8000,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 8097,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.329634,
+    "terminal": 1.0,
+    "demand": 1.890405,
+    "popEmp": 1.875832
+   }
+  }
  },
  {
   "name": "הורוביץ/הפועל, כפר סבא",
@@ -5863,7 +8048,20 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 2.0,
+    "Metro": 1.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.0,
+    "terminal": 1.0,
+    "demand": 1.417019,
+    "popEmp": 2.165851
+   }
+  }
  },
  {
   "name": "צומת בני ברית",
@@ -5898,6 +8096,51 @@ window.HUBS = [
    }
   ],
   "demandShared": 0,
-  "demandOverride": false
+  "demandOverride": false,
+  "scoring": {
+   "lines": {
+    "BRT": 1.0,
+    "LRT": 2.0
+   },
+   "norms": {
+    "location": 1.0,
+    "service": 1.054396,
+    "terminal": 1.0,
+    "demand": 1.311191,
+    "popEmp": 1.322612
+   }
+  }
  }
 ];
+window.HUBS_SCORING = {
+ "weights": {
+  "ארצי": {
+   "location": 0.199947,
+   "service": 0.200653,
+   "terminal": 0.199494,
+   "demand": 0.197894,
+   "popEmp": 0.202012
+  },
+  "מטרופוליני": {
+   "location": 0.19873,
+   "service": 0.201476,
+   "terminal": 0.199112,
+   "demand": 0.200064,
+   "popEmp": 0.200619
+  },
+  "Not Hub": {
+   "location": 0.199862,
+   "service": 0.198687,
+   "terminal": 0.200721,
+   "demand": 0.199814,
+   "popEmp": 0.200917
+  },
+  "עירוני": {
+   "location": 0.201026,
+   "service": 0.200619,
+   "terminal": 0.198667,
+   "demand": 0.199477,
+   "popEmp": 0.200211
+  }
+ }
+};
