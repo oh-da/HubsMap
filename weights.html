@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>בחינת משקלות — תיעדוף מתח״מים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+/* Same palette and type as the map (index.html). */
+:root{
+  --paper:#FAF8F3; --paper-2:#F3EFE6; --card:#FFFFFF;
+  --ink:#1B1915; --ink-soft:#6A6358; --ink-mut:#938B7D;
+  --line:#E6E0D4; --line-2:#D8D1C2;
+  --national:#B0432B; --metro:#DD9326; --urban:#3E769E;
+  --up:#2F7D4F; --down:#B0432B;
+  --shadow:0 1px 2px rgba(40,33,20,.05),0 8px 28px -12px rgba(40,33,20,.18);
+  --rail-w:400px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Assistant",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#D6CFBF;border-radius:9px;border:2px solid var(--paper)}
+
+#app{display:flex;flex-direction:column;height:100vh}
+
+.masthead{flex:0 0 auto;display:flex;align-items:center;gap:18px;padding:13px 26px;background:var(--card);border-bottom:1px solid var(--line)}
+.crest{width:38px;height:38px;border-radius:9px;flex:0 0 auto;background:linear-gradient(150deg,#26221b,#3a342a);display:grid;place-items:center;color:#F3EAD6}
+.crest svg{width:21px;height:21px}
+.mast-titles{display:flex;flex-direction:column;line-height:1.05}
+.kicker{font-size:11px;letter-spacing:.16em;color:var(--ink-mut);font-weight:700}
+.mast-titles h1{margin:1px 0 0;font-family:"Frank Ruhl Libre",serif;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.mast-spacer{flex:1}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;border:1px solid var(--line-2);
+  background:var(--card);color:var(--ink);font-size:13px;font-weight:800;box-shadow:var(--shadow);text-decoration:none;transition:.15s}
+.nav-btn:hover{border-color:var(--national);color:var(--national)}
+.nav-btn svg{width:17px;height:17px}
+
+.body{flex:1;display:flex;min-height:0}
+.rail{flex:0 0 var(--rail-w);width:var(--rail-w);border-inline-end:1px solid var(--line);overflow-y:auto;padding:20px 20px 28px}
+.main{flex:1;min-width:0;overflow-y:auto;padding:22px 28px 40px}
+
+.sec{margin-bottom:26px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+.sec-h .step{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:15px;color:var(--national)}
+.sec-h .t{font-size:14px;font-weight:800}
+.sec-h .ln{flex:1;height:1px;background:var(--line);align-self:center}
+.sec-p{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+
+/* mode-weight scenarios */
+.scn{display:block;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:.15s}
+.scn:hover{border-color:#C2BAA8}
+.scn.on{border-color:var(--ink);box-shadow:var(--shadow)}
+.scn input{position:absolute;opacity:0;pointer-events:none}
+.scn-h{display:flex;align-items:center;gap:9px}
+.scn .radio{width:15px;height:15px;border-radius:50%;border:2px solid var(--line-2);flex:0 0 auto;transition:.15s}
+.scn.on .radio{border-color:var(--ink);background:radial-gradient(circle,var(--ink) 0 42%,transparent 46%)}
+.scn input:focus-visible ~ .scn-h .radio{outline:2px solid var(--urban);outline-offset:2px}
+.scn .n{font-size:14px;font-weight:800}
+.scn .d{display:block;font-size:12px;color:var(--ink-soft);margin:4px 0 9px;line-height:1.45}
+.mw{display:flex;flex-wrap:wrap;gap:5px}
+.mw span{font-size:11.5px;font-weight:600;color:var(--ink-soft);background:var(--paper-2);border-radius:7px;padding:3px 8px}
+.mw b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.grp{display:flex;align-items:baseline;gap:8px;font-size:12px;padding:3px 0}
+.grp .w{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:14px;color:var(--ink);width:26px;flex:0 0 auto}
+.grp .gl{font-weight:800;width:74px;flex:0 0 auto}
+.grp .gm{color:var(--ink-soft)}
+
+/* criterion sliders */
+.sl{margin-bottom:13px}
+.sl-h{display:flex;justify-content:space-between;align-items:baseline}
+.sl-h .l{font-size:13px;font-weight:700}
+.sl-h b{font-family:"Frank Ruhl Libre",serif;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.sl-hint{font-size:11px;color:var(--ink-mut);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:3px;background:var(--line-2);outline:none;margin:9px 0 5px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid #fff;cursor:grab}
+input[type=range]:focus-visible{outline:2px solid var(--urban);outline-offset:4px}
+.total{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.total-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800}
+.total-h b{font-family:"Frank Ruhl Libre",serif;font-size:18px;font-variant-numeric:tabular-nums}
+.total-bar{height:7px;border-radius:7px;background:var(--paper-2);overflow:hidden;margin:8px 0 9px}
+.total-bar i{display:block;height:100%;background:var(--metro);border-radius:7px;transition:width .15s}
+.total-bar i.full{background:var(--up)}
+.total-note{font-size:12px;color:var(--ink-soft);line-height:1.5;min-height:36px}
+.reset{margin-top:10px;width:100%;padding:8px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);font-size:12.5px;font-weight:800;color:var(--ink);transition:.15s}
+.reset:hover:not(:disabled){border-color:var(--ink)}
+.reset:disabled{opacity:.45;cursor:default}
+
+/* results */
+.intro{margin:0 0 16px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);max-width:78ch}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat{flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.stat .num{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.stat .lab{font-size:12px;color:var(--ink-mut);font-weight:700}
+.sum-empty{flex:1;padding:18px;text-align:center;color:var(--ink-soft);font-weight:700;font-size:13px;background:var(--card);border:1px dashed var(--line-2);border-radius:12px}
+
+.seg{display:flex;gap:5px;background:var(--paper-2);padding:5px;border-radius:11px;margin-bottom:14px;max-width:520px}
+.seg button{flex:1;border:none;background:transparent;border-radius:8px;padding:9px 6px;font-size:13px;font-weight:800;color:var(--ink-soft);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+.seg button .dot{width:9px;height:9px;border-radius:50%}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.tools{display:flex;align-items:center;gap:10px;margin-bottom:18px;min-height:34px}
+.areas{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);
+  font-size:12.5px;font-weight:700;color:var(--ink-soft);transition:.15s}
+.chip:hover{border-color:#C2BAA8}
+.chip.on{color:var(--ink);border-color:var(--ink)}
+.chip .cnt{font-size:11px;color:var(--ink-mut);font-variant-numeric:tabular-nums}
+.csv{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;border:1px solid var(--line-2);background:var(--card);
+  color:var(--ink);font-size:12.5px;font-weight:800;white-space:nowrap;transition:.15s}
+.csv:hover:not(:disabled){border-color:var(--urban);color:var(--urban)}
+.csv:disabled{opacity:.45;cursor:default}
+.csv svg{width:15px;height:15px}
+
+.block{margin-bottom:26px}
+.block-h{display:flex;align-items:baseline;gap:9px;margin:0 0 10px}
+.block-h .t{font-family:"Frank Ruhl Libre",serif;font-size:18px;font-weight:900}
+.block-h .c{font-size:12px;color:var(--ink-mut);font-weight:700}
+.block-h .ln{flex:1;height:1px;background:var(--line);align-self:center}
+table.rk{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.rk th,table.rk td{padding:9px 14px;text-align:right;font-size:13px}
+table.rk thead th{background:var(--paper-2);color:var(--ink-mut);font-weight:800;font-size:11px;letter-spacing:.03em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rk tbody tr{border-bottom:1px solid var(--line)}
+table.rk tbody tr:last-child{border-bottom:0}
+table.rk tbody tr:hover{background:var(--paper)}
+table.rk td.rank{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:16px;color:var(--national);width:60px;font-variant-numeric:tabular-nums}
+table.rk td.name{font-weight:700}
+table.rk td.score{font-variant-numeric:tabular-nums;font-weight:800;width:80px}
+table.rk td.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-soft);width:98px}
+table.rk td.shift{width:104px;font-weight:800;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.rk td.shift.same{color:var(--ink-mut);font-weight:600}
+table.rk td.shift.up{color:var(--up)}
+table.rk td.shift.down{color:var(--down)}
+.method{margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink-mut);max-width:86ch}
+
+@media (max-width:900px){
+  #app{height:auto}
+  .body{flex-direction:column}
+  .rail{flex:none;width:auto;border-inline-end:0;border-bottom:1px solid var(--line);overflow:visible}
+  .main{overflow:visible;padding:20px 16px 32px}
+  .masthead{padding:11px 16px;gap:12px}
+  .mast-titles h1{font-size:18px}
+  .nav-btn span{display:none}
+  .block{overflow-x:auto}
+  table.rk{min-width:640px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="crest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></svg>
+    </div>
+    <div class="mast-titles">
+      <span class="kicker">נתיבי איילון, חטיבת תוכנית אב - אגף מודלים</span>
+      <h1>תיעדוף מתח"מים - בחינת משקלות</h1>
+    </div>
+    <div class="mast-spacer"></div>
+    <a class="nav-btn" href="index.html" title="חזרה למפה">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"/></svg>
+      <span>חזרה למפה</span>
+    </a>
+  </header>
+
+  <div class="body">
+    <aside class="rail">
+      <section class="sec">
+        <div class="sec-h"><span class="step">1</span><span class="t">משקל האמצעים</span><span class="ln"></span></div>
+        <p class="sec-p">כמה שווה קו של כל אמצעי בציון השירות של המתח״ם.</p>
+        <div id="scenarios"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-h"><span class="step">2</span><span class="t">משקל הקריטריונים</span><span class="ln"></span></div>
+        <p class="sec-p">חלקו של כל קריטריון בציון הסופי. הסך אינו יכול לעלות על 100%.</p>
+        <div id="sliders"></div>
+        <div class="total">
+          <div class="total-h"><span>סך המשקלות</span><b id="totalNum"></b></div>
+          <div class="total-bar"><i id="totalFill"></i></div>
+          <div class="total-note" id="totalNote"></div>
+          <button class="reset" id="btnReset">חזרה למשקלות הדירוג הרשמי</button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <p class="intro">המסך מחשב מחדש את דירוג המתח״מים לפי המשקלות שבוחרים מימין, ומציג כל מתח״ם מול מקומו בדירוג הרשמי. הדירוג הרשמי אינו משתנה, והמפה ממשיכה להציג אותו.</p>
+      <div class="summary" id="summary"></div>
+      <div class="seg" id="seg"></div>
+      <div class="tools">
+        <div class="areas" id="areas"></div>
+        <button class="csv" id="btnCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg>
+          ייצוא ל-CSV
+        </button>
+      </div>
+      <div id="tables"></div>
+      <p class="method">איך מחושב: ציון השירות הוא סכום הקווים בכל אמצעי כפול משקל האמצעי, בתוספת 10% על כל אמצעי מעבר לראשון, מנורמל ל-1 עד 10 בתוך כל סיווג. הציון הסופי הוא סכום חמשת הקריטריונים, כל אחד כפול משקלו. ארבעת הקריטריונים האחרים נלקחים מקובץ התוצאות כפי שהם. מתח״מים ארציים מדורגים יחד, מטרופוליניים ועירוניים מדורגים בתוך האזור שלהם.</p>
+    </main>
+  </div>
+</div>
+
+<script src="hubs-data.js?v=20261229a"></script>
+<script src="weights.js?v=20261229a"></script>
+</body>
+</html>

@@ -24,6 +24,9 @@ per-hub detail drawer.
   nationally or by area; the CSV download has, per hub, the rank, total demand,
   score and modes, plus one `ביקוש – <mode>` column per mode when the demand
   by mode is loaded (empty for a hub without it, 0 for a mode the hub lacks).
+- **Weights screen** — the "בחינת משקלות" button opens `weights.html`, a separate
+  screen that recomputes the ranking under other weights and shows every hub
+  against its published rank (see "Weights screen" below).
 - **PNG export** — the download button in the map's tool stack saves the current
   map view (base map, hubs, visible layers, title card and attribution) as a 2×
   PNG. The filter rail, detail drawer and buttons are left out.
@@ -34,7 +37,8 @@ per-hub detail drawer.
 |------|---------|
 | `index.html` | Dashboard shell, styles and layout |
 | `app.js` | Map, filtering, ranking and detail-drawer logic |
-| `hubs-data.js` | **Auto-generated** `window.HUBS` array consumed by `app.js` |
+| `hubs-data.js` | **Auto-generated** `window.HUBS` array consumed by `app.js`, and `window.HUBS_SCORING` for the weights screen |
+| `weights.html`, `weights.js` | The weights screen: mode-weight scenarios and criterion weights |
 | `data/hub_prioritization_results.xlsx` | Source output of the prioritization pipeline |
 | `data/hub_demand_by_mode.xlsx` | Optional: the same run's demand by mode, for the detail drawer |
 | `scripts/generate_hubs_data.py` | Builds `hubs-data.js` from the xlsx |
@@ -43,6 +47,36 @@ per-hub detail drawer.
 | `scripts/build_network_routes_map.py` | Builds `compare/mt_network_routes.html`, `compare/mt_network_lines.csv` and `compare/mt_network_decisions.csv` from the agency GeoPackage |
 | `scripts/add_mot_differences.py` | Adds the marked differences of the agency GeoPackage to the two comparison pages |
 | `.github/workflows/deploy-pages.yml` | Auto-deploys the site to GitHub Pages on push to `main` |
+
+### Weights screen
+
+`weights.html` lets a viewer test how far the ranking depends on the weights.
+It changes nothing in the published results, and the map does not read it.
+
+- **Mode weights** — three scenarios for what a line of each mode is worth in
+  the service score: the model's 2–8 scale; all modes equal; three groups
+  (local: כרמלית, רכבלית · metropolitan: BRT, רק"ל, מטרו, רכבת פרברית ·
+  national: רכבת בינעירונית, רכבת מהירה) with equal weight inside a group and
+  each group twice the one below it (1, 2, 4). The scenarios are the
+  `SCENARIOS` list at the top of `weights.js`.
+- **Criterion weights** — one slider per criterion; the total cannot pass
+  100 %. While less than 100 % is allocated the score is taken relative to the
+  allocated total. Until a slider is moved, the screen uses the weights the
+  published score was made with.
+- **Result** — per tier and area, each hub's new rank and score next to the
+  published ones, the number of hubs that moved and the largest move, and a
+  CSV download.
+
+The calculation follows the HubPrioritizing pipeline: service score = lines per
+mode × mode weight, +10 % per mode beyond the first, min-max to 1–10 within the
+hub type; final score = Σ criterion score × criterion weight. The other four
+criterion scores are read from the workbook as they are.
+`scripts/generate_hubs_data.py` writes what the screen needs: `scoring` per hub
+(lines per mode, the five 1–10 criterion scores) and `window.HUBS_SCORING`, the
+criterion weights behind the published score. Those are recovered per hub type
+by least squares (the published score is the mean of 10,000 random weight sets,
+which is linear in the criterion scores), so with the 2–8 scale and no slider
+moved the screen reproduces the published ranking exactly.
 
 ### `compare/`
 
