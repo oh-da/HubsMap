@@ -25,10 +25,12 @@ const MODES = [
   { key:'HighSpeed Rail',  label:'רכבת מהירה' },
 ];
 
-/* The three mode-weight scenarios. */
+/* The mode-weight scenarios. */
 const SCENARIOS = [
   { key:'scale', name:'סולם 2–8', desc:'הסולם של המודל: כל אמצעי מדורג לפי מדרג השירות שלו.',
     weights:{ 'Funicular':2, 'Cable Line':3, 'BRT':4, 'LRT':5, 'Metro':6, 'Suburban Rail':6, 'Interurban Rail':7, 'HighSpeed Rail':8 } },
+  { key:'light5', name:'BRT, רכבלית וכרמלית כמו רק"ל', desc:'כרמלית, רכבלית, BRT ורק"ל מקבלים 5. שאר האמצעים לפי סולם המודל.',
+    weights:{ 'Funicular':5, 'Cable Line':5, 'BRT':5, 'LRT':5, 'Metro':6, 'Suburban Rail':6, 'Interurban Rail':7, 'HighSpeed Rail':8 } },
   { key:'equal', name:'כל האמצעים שווים', desc:'כל קו נספר אותו דבר, בלי קשר לאמצעי.',
     weights:{ 'Funicular':1, 'Cable Line':1, 'BRT':1, 'LRT':1, 'Metro':1, 'Suburban Rail':1, 'Interurban Rail':1, 'HighSpeed Rail':1 } },
   { key:'groups', name:'שלוש קבוצות', desc:'מקומי, מטרופוליני וארצי. משקל שווה בתוך קבוצה, וכל קבוצה פי 2 מזו שמתחתיה.',

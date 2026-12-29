@@ -53,8 +53,9 @@ per-hub detail drawer.
 `weights.html` lets a viewer test how far the ranking depends on the weights.
 It changes nothing in the published results, and the map does not read it.
 
-- **Mode weights** — three scenarios for what a line of each mode is worth in
-  the service score: the model's 2–8 scale; all modes equal; three groups
+- **Mode weights** — four scenarios for what a line of each mode is worth in
+  the service score: the model's 2–8 scale; the same scale with כרמלית,
+  רכבלית and BRT raised to 5, like רק"ל; all modes equal; three groups
   (local: כרמלית, רכבלית · metropolitan: BRT, רק"ל, מטרו, רכבת פרברית ·
   national: רכבת בינעירונית, רכבת מהירה) with equal weight inside a group and
   each group twice the one below it (1, 2, 4). The scenarios are the
