@@ -53,8 +53,10 @@ per-hub detail drawer.
 `weights.html` lets a viewer test how far the ranking depends on the weights.
 It changes nothing in the published results, and the map does not read it.
 
-- **Mode weights** — three scenarios for what a line of each mode is worth in
-  the service score: the model's 2–8 scale; all modes equal; three groups
+- **Mode weights** — four scenarios for the weight of each mode in the service
+  score: the model's current 5–8 scale (כרמלית, רכבלית, BRT, רק"ל 5 · מטרו,
+  רכבת פרברית 6 · רכבת בינעירונית 7 · רכבת מהירה 8), which the screen opens on;
+  the model's earlier 2–8 scale; all modes equal; three groups
   (local: כרמלית, רכבלית · metropolitan: BRT, רק"ל, מטרו, רכבת פרברית ·
   national: רכבת בינעירונית, רכבת מהירה) with equal weight inside a group and
   each group twice the one below it (1, 2, 4). The scenarios are the
@@ -67,15 +69,17 @@ It changes nothing in the published results, and the map does not read it.
   published ones, the number of hubs that moved and the largest move, and a
   CSV download.
 
-The calculation follows the HubPrioritizing pipeline: service score = lines per
-mode × mode weight, +10 % per mode beyond the first, min-max to 1–10 within the
-hub type; final score = Σ criterion score × criterion weight. The other four
-criterion scores are read from the workbook as they are.
+The calculation follows the HubPrioritizing pipeline: service score = square
+root of the lines per mode × mode weight, +10 % per mode beyond the first,
+min-max to 1–10 within the hub type; final score = Σ criterion score ×
+criterion weight. Every scenario uses the square root, so they differ only in
+the mode weights. The other four criterion scores are read from the workbook
+as they are.
 `scripts/generate_hubs_data.py` writes what the screen needs: `scoring` per hub
 (lines per mode, the five 1–10 criterion scores) and `window.HUBS_SCORING`, the
 criterion weights behind the published score. Those are recovered per hub type
 by least squares (the published score is the mean of 10,000 random weight sets,
-which is linear in the criterion scores), so with the 2–8 scale and no slider
+which is linear in the criterion scores), so with the current 5–8 scale and no slider
 moved the screen reproduces the published ranking exactly.
 
 ### `compare/`
