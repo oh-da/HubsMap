@@ -7,7 +7,7 @@
    published results; the map (index.html) does not read this file.
 
    The score, as in the HubPrioritizing pipeline:
-     service (raw) = Σ lines of mode × mode weight × (1 + 10 % × (modes − 1))
+     service (raw) = Σ √(lines of mode) × mode weight × (1 + 10 % × (modes − 1))
      service       = min-max of the raw value to 1–10 within the hub type
      final score   = Σ criterion score × criterion weight
 ─────────────────────────────────────────────── */
@@ -25,9 +25,12 @@ const MODES = [
   { key:'HighSpeed Rail',  label:'רכבת מהירה' },
 ];
 
-/* The three mode-weight scenarios. */
+/* The mode-weight scenarios. The first one is the model's current weights (MODE_WEIGHTS in
+   HubPrioritizing src/config.py) and reproduces the published ranking; keep the two in step. */
 const SCENARIOS = [
-  { key:'scale', name:'סולם 2–8', desc:'הסולם של המודל: כל אמצעי מדורג לפי מדרג השירות שלו.',
+  { key:'current', name:'סולם 5–8 (המודל הנוכחי)', desc:'המשקלות של הדירוג הרשמי: BRT, רק"ל, רכבלית וכרמלית שווים.',
+    weights:{ 'Funicular':5, 'Cable Line':5, 'BRT':5, 'LRT':5, 'Metro':6, 'Suburban Rail':6, 'Interurban Rail':7, 'HighSpeed Rail':8 } },
+  { key:'scale', name:'סולם 2–8 (הקודם)', desc:'המשקלות הקודמים של המודל: כרמלית, רכבלית ו-BRT מתחת לרק"ל.',
     weights:{ 'Funicular':2, 'Cable Line':3, 'BRT':4, 'LRT':5, 'Metro':6, 'Suburban Rail':6, 'Interurban Rail':7, 'HighSpeed Rail':8 } },
   { key:'equal', name:'כל האמצעים שווים', desc:'כל קו נספר אותו דבר, בלי קשר לאמצעי.',
     weights:{ 'Funicular':1, 'Cable Line':1, 'BRT':1, 'LRT':1, 'Metro':1, 'Suburban Rail':1, 'Interurban Rail':1, 'HighSpeed Rail':1 } },
@@ -64,7 +67,7 @@ const AREAS = [
 
 function serviceRaw(hub, modeWeights){
   let total=0;
-  for(const [mode,n] of Object.entries(hub.scoring.lines)) total += n*(modeWeights[mode]||0);
+  for(const [mode,n] of Object.entries(hub.scoring.lines)) total += Math.sqrt(n)*(modeWeights[mode]||0);
   return total*(1+DIVERSITY_BONUS*Math.max((hub.numModes||1)-1,0));
 }
 
@@ -132,7 +135,8 @@ function evaluate(hubs, modeWeights, critWeights, publishedWeights){
   const res=scoreHubs(all, modeWeights, critWeights, publishedWeights);
   return blocksOf(scored).map(b=>{
     const now=rankBy(b.hubs, h=>res.get(h) && res.get(h).score);
-    const base=rankBy(b.hubs, h=>h.score);
+    /* from the overall rank: the published score is stored to 3 decimals, which makes false ties */
+    const base=rankBy(b.hubs, h=>h.rank==null ? null : -h.rank);
     const rows=b.hubs.map(h=>({
       hub:h, rank:now.get(h), baseRank:base.get(h),
       score:res.get(h) ? res.get(h).score : null,
@@ -175,7 +179,7 @@ const $=id=>document.getElementById(id);
 
 const DEFAULT_SHARE=100/CRITERIA.length;
 const state={
-  scenario:'scale',
+  scenario:'current',
   custom:false,                         // false = the published criterion weights
   shares:Object.fromEntries(CRITERIA.map(c=>[c.key,DEFAULT_SHARE])),
   tier:'ארצי',
